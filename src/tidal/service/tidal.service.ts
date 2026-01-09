@@ -12,7 +12,7 @@ export class TidalService {
       client_id: tidalConfig.getClientID(),
       redirect_uri: tidalConfig.getRedirectUri(),
       response_type: "code",
-      scope: tidalConfig.getScopes().join(" "),
+      scope: tidalConfig.getScopes(),
       state: state,
       code_challenge: codeChallenge,
       code_challenge_method: tidalConfig.getPkceMethod(),

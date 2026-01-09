@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import type { TidalService } from "../service/tidal.service.js";
 import { isAxiosError } from "axios";
+import { decodeToken } from "../../helpers/jwt.helper.js";
 
 export class TidalController {
   constructor(private readonly tidalService: TidalService) {
@@ -52,6 +53,7 @@ export class TidalController {
         pkceStore,
         tidalConfig,
       );
+      console.log(decodeToken(tokens.access_token));
       res.status(200).json({
         success: true,
         tokens: {
