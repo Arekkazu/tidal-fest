@@ -20,7 +20,7 @@ async function main() {
     clientID: Bun.env.TIDAL_CLIENT_ID || "TU_CLIENT_ID",
     clientSecret: Bun.env.TIDAL_CLIENT_SECRET || "TU_CLIENT_SECRET",
     redirectUri:
-      Bun.env.TIDAL_REDIRECT_URI || "http://localhost:3000/auth/tidal/callback",
+      Bun.env.TIDAL_REDIRECT_URI || "http://localhost:3000/api/auth/tidal/callback",
     authEndPoint: "https://login.tidal.com/authorize",
     tokenEndPoint: "https://auth.tidal.com/v1/oauth2/token",
     scopes: [
