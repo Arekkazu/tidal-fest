@@ -53,7 +53,7 @@ export class TidalController {
         pkceStore,
         tidalConfig,
       );
-      console.log(decodeToken(tokens.access_token));
+      const TidalFest = await this.tidalService.calculingFest(tokens);
       res.status(200).json({
         success: true,
         tokens: {

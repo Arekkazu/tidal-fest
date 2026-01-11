@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "TIDAL-FEST-API-BRUNO",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

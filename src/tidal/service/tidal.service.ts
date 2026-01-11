@@ -1,6 +1,8 @@
 import axios, { isAxiosError } from "axios";
 import type { PkceStore } from "../../secure/pkce.store.js";
 import type { TidalConfig } from "../TidalConfig.Class.js";
+import { TidalApiClient } from "../../utils/tidalRequest.utils.js";
+import { decodeToken } from "../../helpers/jwt.helper.js";
 
 export class TidalService {
   generateAuthURL(pkceStore: PkceStore, tidalConfig: TidalConfig): string {
@@ -93,5 +95,20 @@ export class TidalService {
     } catch (err) {
       throw err;
     }
+  }
+
+  // OPERACIONES
+  async calculingFest(tokens) {
+    const { access_token, refresh_token, expires_in, scope, token_type } =
+      tokens;
+    const { uid, cc } = decodeToken(tokens.access_token);
+    const tidalRequest: TidalApiClient = new TidalApiClient(access_token);
+    const me = await this.getMe(tidalRequest);
+    console.log(me);
+  }
+
+  private async getMe(tidalRequest: TidalApiClient) {
+    const response = await tidalRequest.getMe();
+    return response.data;
   }
 }

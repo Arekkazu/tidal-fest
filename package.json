@@ -19,9 +19,14 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
+    "@prisma/adapter-pg": "^7.2.0",
+    "@prisma/client": "^7.2.0",
     "@tidal-music/auth": "^1.4.0",
     "@types/cors": "^2.8.19",
+    "@types/node": "^25.0.6",
+    "@types/pg": "^8.16.0",
     "@types/simple-oauth2": "^5.0.8",
+    "@upstash/redis": "^1.36.1",
     "axios": "^1.13.2",
     "cors": "^2.8.5",
     "crypto": "^1.0.1",
@@ -29,6 +34,8 @@
     "express": "^5.2.1",
     "jwt-decode": "^4.0.0",
     "openid-client": "^6.8.1",
+    "pg": "^8.16.3",
+    "prisma": "^7.2.0",
     "simple-oauth2": "^5.1.0"
   }
 }

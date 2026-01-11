@@ -1,0 +1,15 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model artist {
+  id       BigInt @id(map: "artist_pk") @default(autoincrement())
+  name     String @unique(map: "artist_unique") @db.VarChar
+  id_tidal BigInt @unique(map: "artist_unique_1")
+  link     String @unique(map: "artist_unique_2") @db.VarChar
+}

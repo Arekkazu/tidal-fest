@@ -1,0 +1,19 @@
+meta {
+  name: Albums
+  type: http
+  seq: 5
+}
+
+get {
+  url: /userCollections/203211601/relationships/albums?countryCode=CO
+  body: none
+  auth: inherit
+}
+
+params:query {
+  countryCode: CO
+}
+
+settings {
+  encodeUrl: true
+}
