@@ -8,8 +8,36 @@ datasource db {
 }
 
 model artist {
-  id       BigInt @id(map: "artist_pk") @default(autoincrement())
-  name     String @unique(map: "artist_unique") @db.VarChar
-  id_tidal BigInt @unique(map: "artist_unique_1")
-  link     String @unique(map: "artist_unique_2") @db.VarChar
+  id            BigInt          @id(map: "artist_pk") @default(autoincrement())
+  name          String          @unique(map: "artist_unique") @db.VarChar
+  artist_albums artist_albums[]
+  artist_tracks artist_tracks[]
+}
+
+model artist_tracks {
+  id        BigInt @id(map: "artist_tracks_pk") @default(autoincrement())
+  id_artist BigInt
+  id_tracks BigInt
+  artist    artist @relation(fields: [id_artist], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "artist_tracks_artist_fk")
+  tracks    tracks @relation(fields: [id_tracks], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "artist_tracks_tracks_fk")
+}
+
+model tracks {
+  id            BigInt          @id(map: "tracks_pk") @default(autoincrement())
+  link          String          @unique(map: "tracks_unique") @db.VarChar
+  artist_tracks artist_tracks[]
+}
+
+model albums {
+  id            BigInt          @id(map: "albums_pk") @default(autoincrement())
+  link          String          @unique(map: "albums_unique") @db.VarChar
+  artist_albums artist_albums[]
+}
+
+model artist_albums {
+  id        BigInt @id(map: "artist_albums_pk") @default(autoincrement())
+  id_artist BigInt
+  id_albums BigInt
+  albums    albums @relation(fields: [id_albums], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "artist_albums_albums_fk")
+  artist    artist @relation(fields: [id_artist], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "artist_albums_artist_fk")
 }

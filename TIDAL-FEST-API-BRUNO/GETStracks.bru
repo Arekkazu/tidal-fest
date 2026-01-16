@@ -5,24 +5,19 @@ meta {
 }
 
 get {
-  url: https://openapi.tidal.com/v2/userCollections/203211601/relationships/tracks?include=tracks&page%255Bcursor%255D=3nI1Esi&page%25255Bcursor%25255D=3nI1Esi&page%2525255Bcursor%2525255D=3nI1Esi&countryCode=CO&sort=tracks.artists.name&locale=en-US&page%5Bcursor%5D=3nI1Esi
+  url: https://openapi.tidal.com/v2/userCollections/203211601/relationships/tracks?countryCode=US&locale=en-US&include=tracks
   body: none
   auth: bearer
 }
 
 params:query {
-  include: tracks
-  page%255Bcursor%255D: 3nI1Esi
-  page%25255Bcursor%25255D: 3nI1Esi
-  page%2525255Bcursor%2525255D: 3nI1Esi
-  countryCode: CO
-  sort: tracks.artists.name
+  countryCode: US
   locale: en-US
-  page%5Bcursor%5D: 3nI1Esi
+  include: tracks
 }
 
 auth:bearer {
-  token: eyJraWQiOiJ2OU1GbFhqWSIsImFsZyI6IkVTMjU2In0.eyJ0eXBlIjoibzJfYWNjZXNzIiwidWlkIjoyMDMyMTE2MDEsInNjb3BlIjoiY29sbGVjdGlvbi5yZWFkIHBsYXlsaXN0cy5yZWFkIHNlYXJjaC5yZWFkIHVzZXIucmVhZCByZWNvbW1lbmRhdGlvbnMucmVhZCIsImdWZXIiOjAsInNWZXIiOjAsImNpZCI6MjMwODgsImNjIjoiQ08iLCJhdCI6IlRISVJEX1BBUlRZIiwiZXhwIjoxNzY4MTEyMTE4LCJzaWQiOiIzZTZhMzg3Zi1mNWJlLTQzODEtYmMxNi00ODc3OGUwNmNiNmMiLCJpc3MiOiJodHRwczovL2F1dGgudGlkYWwuY29tL3YxIn0.DQZ1GXAzMzwxJZ8SmecLZMou-tXW6AwBdP-HF73o5Z2GvcxgHnc-3LTyv-2T0zfYF1HMkLumqSI3IY30YuPS3A
+  token: eyJraWQiOiJ2OU1GbFhqWSIsImFsZyI6IkVTMjU2In0.eyJ0eXBlIjoibzJfYWNjZXNzIiwidWlkIjoyMDMyMTE2MDEsInNjb3BlIjoicmVjb21tZW5kYXRpb25zLnJlYWQgY29sbGVjdGlvbi5yZWFkIHVzZXIucmVhZCBwbGF5bGlzdHMucmVhZCBzZWFyY2gucmVhZCIsImdWZXIiOjAsInNWZXIiOjAsImNpZCI6MjMwODgsImNjIjoiQ08iLCJhdCI6IlRISVJEX1BBUlRZIiwiZXhwIjoxNzY4NjA1MDQzLCJzaWQiOiJmOTJmMzliZS1lOGY0LTQxMGUtYjYyYy04MzJiMTE1OTRhNDEiLCJpc3MiOiJodHRwczovL2F1dGgudGlkYWwuY29tL3YxIn0.J3bfDwbgH24H7KqRQIptLgbbYtLvA-14CZWvehxAA7YVXAk6pw0In82wRfsyhUFMuA6HsdHVXIW30xax3wVBGA
 }
 
 settings {
