@@ -1,8 +1,8 @@
 import axios from "axios";
 import { sleep } from "bun";
 import { prisma } from "../lib/postgres.data.js";
-const data = await prisma.artist.findMany();
-console.log(data);
+import { deleteAllById, existArtist, saveArtist } from "../utils/reids.js";
+
 const token = Bun.env.acces_token;
 
 const client = axios.create({
@@ -187,11 +187,8 @@ async function getTracks() {
   console.timeEnd("TRACKS");
 }
 
-async function getAlbums() {
-  console.time("Albums");
-  console.log("FUNCIONANDO");
-  let url =
-    "/userCollections/203211601/relationships/albums?countryCode=US&locale=en-US&include=albums";
+async function getAlbums(id: number) {
+  let url = `/userCollections/${id}/relationships/albums?countryCode=US&locale=en-US&include=albums`;
   while (true) {
     const response = await client.get(url); // OBTENIENDO TRACK
     const { data } = response;
@@ -199,10 +196,11 @@ async function getAlbums() {
     for (let i = 0; i < included.length; i++) {
       const artistIDLINKfromAlbum =
         included[i].relationships.artists.links.self;
-      const existingArtist = await getArtistByLinkTrackFromPrisma(
+
+      const existingArtist = await getArtistByLinkAlbumsFromPrisma(
         artistIDLINKfromAlbum,
       );
-      console.log("albums Artist: ", existingArtist);
+      const nameArtist = existingArtist?.artist_albums[0]?.artist.name;
       // Primero verificamos si existe y obtenemos los datos
 
       if (!existingArtist) {
@@ -236,9 +234,14 @@ async function getAlbums() {
             },
           },
         });
+        await sleep(500);
       }
-      await sleep(500);
+      if (!(await existArtist(id, nameArtist!))) {
+        await saveArtist(id, nameArtist!);
+      }
     }
+    // REDIS CREO QUE QUEDA MEJOR ACA
+
     if (data.links?.next) {
       url = data.links.next;
     } else {
@@ -250,7 +253,15 @@ async function getAlbums() {
 //await getTracksFOR();
 
 console.time("Promise ALL");
-await Promise.all([getTracks(), getAlbums()]);
+//await Promise.all([getTracks(), getAlbums()]);
 console.timeEnd("Promise ALL");
+
+async function main(id: number) {
+  Promise.all([getTracks(), getAlbums(id)]);
+}
+(async () => {
+  deleteAllById(203211601);
+  // await main(203211601);
+})();
 
 // "/userCollections/203211601/relationships/tracks?countryCode=CO&locale=en-US&include=tracks";
