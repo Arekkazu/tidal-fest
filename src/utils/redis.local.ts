@@ -37,7 +37,7 @@ export const updateTrackArtist = async (id: number, artist: string) => {
 
 export const deleteAllById = async (id: number) => {
   const setKey = `${id}:artists`;
-
+  const stats = `${id}:stats`;
   // 1. Obtener artistas
   const artists = await redis.sMembers(setKey);
 
@@ -49,6 +49,7 @@ export const deleteAllById = async (id: number) => {
     await redis.del(hashKeys);
   }
 
+  await redis.del(stats);
   // 4. Borrar el set
   await redis.del(setKey);
 };

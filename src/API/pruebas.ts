@@ -285,7 +285,7 @@ async function getAlbums(id: number) {
 //await Promise.all([getTracks(), getAlbums()]);
 
 async function main(id: number) {
-  //await Promise.all([getTracks(id), getAlbums(id)]);
+  await Promise.all([getTracks(id), getAlbums(id)]);
 
   const userInfo = await getInformationArtist(id);
   // Obtenemos los máximos que guardamos en tiempo real
@@ -334,7 +334,7 @@ async function main(id: number) {
 }
 (async () => {
   console.time("Promise ALL");
-  //await deleteAllById(203211601);
+  await deleteAllById(203211601);
   await main(203211601);
   console.timeEnd("Promise ALL");
 })();
