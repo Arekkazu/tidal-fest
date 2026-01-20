@@ -1,6 +1,6 @@
 import axios from "axios";
 import { sleep } from "bun";
-import { prisma } from "../lib/postgres.data.js";
+import { prisma } from "../data/postgres/postgres.data.js";
 import {
   deleteAllById,
   existArtist,
@@ -11,7 +11,8 @@ import {
   saveArtist,
   updateAlbumArtist,
   updateTrackArtist,
-} from "../utils/redis.local.js";
+} from "../data/redis/redis.local.js";
+import type { ArtistInterface } from "../domain/datasource/artists.datasource.js";
 
 const token = Bun.env.acces_token;
 
@@ -154,15 +155,13 @@ async function getTracks(id: number) {
       const artistIDLINKfromTrack =
         included[i].relationships.artists.links.self;
 
-      let existingArtist = await getArtistByLinkTrackFromPrisma(
-        artistIDLINKfromTrack,
-      );
+      let existingArtist: ArtistInterface | null =
+        await getArtistByLinkTrackFromPrisma(artistIDLINKfromTrack);
       // Primero verificamos si existe y obtenemos los datos
 
       if (!existingArtist) {
-        const artistID = artistIDLINKfromTrack.match(/\/\d+.*$/)[0];
-        const artisName = await getArtistIDfromTrack(artistID);
-
+        const artistID: string = artistIDLINKfromTrack.match(/\/\d+.*$/)[0];
+        const artisName: string[] = await getArtistIDfromTrack(artistID);
         existingArtist = await prisma.tracks.upsert({
           where: {
             link: artistIDLINKfromTrack,
@@ -189,6 +188,13 @@ async function getTracks(id: number) {
             },
           },
         });
+        const jsonString = JSON.stringify(existingArtist, (key, value) => {
+          if (typeof value === "bigint") {
+            return parseInt(value.toString()); // Convierte BigInt a string
+          }
+          return value;
+        });
+        console.log("--> ", jsonString);
       }
 
       await sleep(500);

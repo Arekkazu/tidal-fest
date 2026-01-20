@@ -4,11 +4,14 @@ import crypto from "crypto";
 import { URLSearchParams } from "url";
 import cors from "cors";
 import dotenv from "dotenv";
-import { TidalConfig, type Config } from "./tidal/TidalConfig.Class.js";
-import type { TidalScope } from "./tidal/tidal.type.js";
-import { AppRoutes } from "./route.js";
-import { Server } from "./server.js";
-import { PkceStore } from "./secure/pkce.store.js";
+import {
+  TidalConfig,
+  type Config,
+} from "./presentation/tidal/TidalConfig.Class.js";
+import type { TidalScope } from "./presentation/tidal/tidal.type.js";
+import { AppRoutes } from "./presentation/route.js";
+import { Server } from "./presentation/server.js";
+import { PkceStore } from "./presentation/services/secure/pkce.store.js";
 // Cargar variables de entorno
 
 (async () => {
