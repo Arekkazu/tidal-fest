@@ -1,20 +1,61 @@
-import { Redis } from "@upstash/redis";
-import { Redis } from
+import { Redis as UpstashRedis } from "@upstash/redis";
+import { createClient } from "redis";
+
+type RedisHSet = {
+  [key: string]: number;
+};
+
+interface IRedisClient {
+  sIsMember(key: string, member: string): Promise<number | boolean>;
+  sAdd(key: string, member: string): Promise<number>;
+  hSet(key: string, value: RedisHSet): Promise<any>;
+  hIncrBy(key: string, field: string, increment: number): Promise<number>;
+  del(key: string | string[]): Promise<number>;
+  smembers(key: string): Promise<string[]>;
+  hgetall(key: string): Promise<any>;
+}
 export class RedisData {
-  constructor() {}
+  private static instance: IRedisClient;
+  private constructor() {}
 
-  static createRedis(NODE_ENV: string) {
-    let redisConfiguration;
+  static async createRedis(NODE_ENV: string) {
+    if (this.instance) return this.instance;
 
-    if (Bun.env.NODE_ENV == "PRODUCTION") {
-      redisConfigurationProduction = new Redis({
-        url: "https://loyal-racer-11296.upstash.io",
-        token:
-          "ASwgAAIncDFlYzRmOWNjYzg0YWU0YmIzYjY3ZWIxMjI2ZGJhZDZjYnAxMTEyOTY",
+    if (Bun.env.NODE_ENV === "production") {
+      const upstash = new UpstashRedis({
+        url: Bun.env.REDIS_URL!,
+        token: Bun.env.REDIS_TOKEN!,
       });
+
+      this.instance = {
+        sIsMember: async (k, m) => (await upstash.sismember(k, m)) === 1,
+        sAdd: (k, m) => upstash.sadd(k, m),
+        hSet: (k, v) => upstash.hset(k, v),
+        hIncrBy: (k, f, i) => upstash.hincrby(k, f, i),
+        del: (k) => upstash.del(...k),
+        smembers: (k) => upstash.smembers(k),
+        hgetall: (k) => upstash.hgetall(k),
+      };
+    } else {
+      const local = createClient({
+        url: "redis://localhost:6379",
+      });
+      local.on("error", (err) => {
+        console.error("Redis error", err);
+      });
+      await local.connect();
+      this.instance = {
+        sIsMember: async (k, m) => (await local.sIsMember(k, m)) === 1,
+        sAdd: (k, m) => local.sAdd(k, m),
+        hSet: (k, v) => local.hSet(k, v),
+        hIncrBy: (k, f, i) => local.hIncrBy(k, f, i),
+        del: (k) => local.del(k),
+        smembers: (k) => local.sMembers(k),
+        hgetall: (k) => local.hGetAll(k),
+      };
+      return this.instance;
     }
-    redisConfiguration =
   }
 }
 
-export const redis: RedisData = new RedisData(redisConfigurationProduction);
+export const redis = await RedisData.createRedis(Bun.env.NODE_ENV);
