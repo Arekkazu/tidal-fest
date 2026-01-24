@@ -12,7 +12,7 @@ import {
   updateAlbumArtist,
   updateTrackArtist,
 } from "../data/redis/redis.local.js";
-import type { ArtistInterface } from "../domain/datasource/artists.datasource.js";
+import type { ArtistInterface } from "../domain/datasource/artist-persistence.datasource.js";
 
 const token = Bun.env.acces_token;
 
@@ -138,6 +138,13 @@ async function getArtistByLinkAlbumsFromPrisma(link) {
       },
     },
   });
+  const jsonString = JSON.stringify(artist, (key, value) => {
+    if (typeof value === "bigint") {
+      return parseInt(value.toString()); // Convierte BigInt a string
+    }
+    return value;
+  });
+  console.log("--> ", jsonString);
   return artist; // Retorna { name: "...", id_tidal: "..." } o null si no existe
 }
 
@@ -188,13 +195,6 @@ async function getTracks(id: number) {
             },
           },
         });
-        const jsonString = JSON.stringify(existingArtist, (key, value) => {
-          if (typeof value === "bigint") {
-            return parseInt(value.toString()); // Convierte BigInt a string
-          }
-          return value;
-        });
-        console.log("--> ", jsonString);
       }
 
       await sleep(500);
@@ -265,6 +265,13 @@ async function getAlbums(id: number) {
             },
           },
         });
+        const jsonString = JSON.stringify(existingArtist, (key, value) => {
+          if (typeof value === "bigint") {
+            return parseInt(value.toString()); // Convierte BigInt a string
+          }
+          return value;
+        });
+        console.log(" UPSERTPRIMSA ALBUM--> ", jsonString);
         await sleep(500);
       }
 

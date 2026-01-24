@@ -1,8 +1,8 @@
 import axios, { isAxiosError } from "axios";
-import type { PkceStore } from "../../secure/pkce.store.js";
+import type { PkceStore } from "../../../data/pkce/pkce.store.js";
 import type { TidalConfig } from "../TidalConfig.Class.js";
-import { TidalApiClient } from "../../utils/tidalRequest.utils.js";
-import { decodeToken } from "../../helpers/jwt.helper.js";
+import { TidalApiClient } from "../../../utils/tidalRequest.utils.js";
+import { decodeToken } from "../../../config/jwt.helper.js";
 
 export class TidalService {
   generateAuthURL(pkceStore: PkceStore, tidalConfig: TidalConfig): string {

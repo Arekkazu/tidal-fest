@@ -11,7 +11,7 @@ import {
 import type { TidalScope } from "./presentation/tidal/tidal.type.js";
 import { AppRoutes } from "./presentation/route.js";
 import { Server } from "./presentation/server.js";
-import { PkceStore } from "./presentation/services/secure/pkce.store.js";
+import { PkceStore } from "./data/pkce/pkce.store.js";
 // Cargar variables de entorno
 
 (async () => {
