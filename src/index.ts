@@ -4,11 +4,14 @@ import crypto from "crypto";
 import { URLSearchParams } from "url";
 import cors from "cors";
 import dotenv from "dotenv";
-import { TidalConfig, type Config } from "./tidal/TidalConfig.Class.js";
-import type { TidalScope } from "./tidal/tidal.type.js";
-import { AppRoutes } from "./route.js";
-import { Server } from "./server.js";
-import { PkceStore } from "./secure/pkce.store.js";
+import {
+  TidalConfig,
+  type Config,
+} from "./presentation/tidal/TidalConfig.Class.js";
+import type { TidalScope } from "./presentation/tidal/tidal.type.js";
+import { AppRoutes } from "./presentation/route.js";
+import { Server } from "./presentation/server.js";
+import { PkceStore } from "./data/pkce/pkce.store.js";
 // Cargar variables de entorno
 
 (async () => {
@@ -20,7 +23,8 @@ async function main() {
     clientID: Bun.env.TIDAL_CLIENT_ID || "TU_CLIENT_ID",
     clientSecret: Bun.env.TIDAL_CLIENT_SECRET || "TU_CLIENT_SECRET",
     redirectUri:
-      Bun.env.TIDAL_REDIRECT_URI || "http://localhost:3000/auth/tidal/callback",
+      Bun.env.TIDAL_REDIRECT_URI ||
+      "http://localhost:3000/api/auth/tidal/callback",
     authEndPoint: "https://login.tidal.com/authorize",
     tokenEndPoint: "https://auth.tidal.com/v1/oauth2/token",
     scopes: [

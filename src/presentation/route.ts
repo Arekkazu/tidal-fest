@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { TidalRoutes } from "./tidal/routes/tidal.routes.js";
 
 export class AppRoutes {
   static get routes(): Router {
@@ -6,9 +7,7 @@ export class AppRoutes {
 
     // Definir las rutas
     //router.use("/api/auth", AuthRoutes.routes);
-    router.get("/api", (res, req) => {
-      req.json({ HOLA: "CHAO" });
-    });
+    router.use("/api/", TidalRoutes.routes);
     return router;
   }
 }

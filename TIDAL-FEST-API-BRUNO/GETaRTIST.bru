@@ -1,0 +1,173 @@
+meta {
+  name: GETaRTIST
+  type: http
+  seq: 3
+}
+
+get {
+  url: https://openapi.tidal.com/v2/artists/3673452
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJraWQiOiJ2OU1GbFhqWSIsImFsZyI6IkVTMjU2In0.eyJ0eXBlIjoibzJfYWNjZXNzIiwidWlkIjoyMDMyMTE2MDEsInNjb3BlIjoicmVjb21tZW5kYXRpb25zLnJlYWQgY29sbGVjdGlvbi5yZWFkIHVzZXIucmVhZCBwbGF5bGlzdHMucmVhZCBzZWFyY2gucmVhZCIsImdWZXIiOjAsInNWZXIiOjAsImNpZCI6MjMwODgsImNjIjoiQ08iLCJhdCI6IlRISVJEX1BBUlRZIiwiZXhwIjoxNzY4MTAzMzc4LCJzaWQiOiJlOTYyYWZjNi0zMjIyLTQ0MzUtOWViNC0zY2RlM2VkZmM3ZjQiLCJpc3MiOiJodHRwczovL2F1dGgudGlkYWwuY29tL3YxIn0.Fv_mFJO1BV_uEx-PCWXrErl5Xxob83y8YMcWeMJg26HrsGOJjy-SgfoPkhlhCLH8UHEphvTOrz3DapYxWCj2Fg
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+example {
+  name: example (2)
+  
+  request: {
+    url: https://openapi.tidal.com/v2/artists/14155
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      content-type: application/vnd.api+json
+      transfer-encoding: chunked
+      connection: keep-alive
+      date: Sat, 10 Jan 2026 23:56:13 GMT
+      x-envoy-upstream-service-time: 63
+      server: envoy
+      cache-control: max-age=1, public
+      tidal-access-tier: THIRD_PARTY
+      tidal-security-scheme: AUTHORIZATION_CODE
+      vary: accept-encoding
+      x-cache: Miss from cloudfront
+      via: 1.1 7220838fda239b736bbd66cd41ffb42c.cloudfront.net (CloudFront)
+      x-amz-cf-pop: BOG51-P2
+      x-amz-cf-id: p9Tjai-iU50sANpf-venDj9HQFpnbxGxAzCUxNGvWr1YSU1rmN8N-g==
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+        {
+          "data": {
+            "id": "14155",
+            "type": "artists",
+            "attributes": {
+              "name": "Avenged Sevenfold",
+              "popularity": 0.8237709999084473,
+              "externalLinks": [
+                {
+                  "href": "https://facebook.com/AvengedSevenfold/",
+                  "meta": {
+                    "type": "FACEBOOK"
+                  }
+                },
+                {
+                  "href": "https://instagram.com/avengedsevenfold",
+                  "meta": {
+                    "type": "INSTAGRAM"
+                  }
+                },
+                {
+                  "href": "https://avengedsevenfold.com",
+                  "meta": {
+                    "type": "OFFICIAL_HOMEPAGE"
+                  }
+                },
+                {
+                  "href": "https://tiktok.com/@avengedsevenfold",
+                  "meta": {
+                    "type": "TIKTOK"
+                  }
+                },
+                {
+                  "href": "https://twitter.com/theofficiala7x",
+                  "meta": {
+                    "type": "TWITTER"
+                  }
+                },
+                {
+                  "href": "https://tidal.com/browse/artist/14155",
+                  "meta": {
+                    "type": "TIDAL_SHARING"
+                  }
+                }
+              ]
+            },
+            "relationships": {
+              "albums": {
+                "links": {
+                  "self": "/artists/14155/relationships/albums"
+                }
+              },
+              "biography": {
+                "links": {
+                  "self": "/artists/14155/relationships/biography"
+                }
+              },
+              "followers": {
+                "links": {
+                  "self": "/artists/14155/relationships/followers"
+                }
+              },
+              "following": {
+                "links": {
+                  "self": "/artists/14155/relationships/following"
+                }
+              },
+              "owners": {
+                "links": {
+                  "self": "/artists/14155/relationships/owners"
+                }
+              },
+              "profileArt": {
+                "links": {
+                  "self": "/artists/14155/relationships/profileArt"
+                }
+              },
+              "radio": {
+                "links": {
+                  "self": "/artists/14155/relationships/radio"
+                }
+              },
+              "roles": {
+                "links": {
+                  "self": "/artists/14155/relationships/roles"
+                }
+              },
+              "similarArtists": {
+                "links": {
+                  "self": "/artists/14155/relationships/similarArtists"
+                }
+              },
+              "trackProviders": {
+                "links": {
+                  "self": "/artists/14155/relationships/trackProviders"
+                }
+              },
+              "tracks": {
+                "links": {
+                  "self": "/artists/14155/relationships/tracks"
+                }
+              },
+              "videos": {
+                "links": {
+                  "self": "/artists/14155/relationships/videos"
+                }
+              }
+            }
+          },
+          "links": {
+            "self": "/artists/14155"
+          }
+        }
+      '''
+    }
+  }
+}

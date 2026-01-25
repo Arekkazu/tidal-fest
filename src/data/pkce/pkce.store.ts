@@ -2,7 +2,7 @@ import {
   generateCodeChallenge,
   generateCodeVerifier,
   generateState,
-} from "../helpers/crypto.helper.js";
+} from "../../config/crypto.helper.js";
 
 export interface PkceEntry {
   codeVerifier: string;
