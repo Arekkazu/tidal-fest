@@ -19,6 +19,8 @@ export class RedisData {
   private constructor() {}
 
   static async createRedis(NODE_ENV: string) {
+    if (!NODE_ENV) throw new Error("NODE_ENV is not defined");
+
     if (this.instance) return this.instance;
 
     if (Bun.env.NODE_ENV === "production") {
@@ -26,6 +28,10 @@ export class RedisData {
         url: Bun.env.REDIS_URL!,
         token: Bun.env.REDIS_TOKEN!,
       });
+      if (!Bun.env.REDIS_PRODUCTION_TOKEN)
+        throw new Error("REDIS_PRODUCTION_TOKEN is not defined");
+      if (!Bun.env.REDIS_PRODUCTION_URL)
+        throw new Error("REDIS_PRODUCTION_URL is not defined");
 
       this.instance = {
         sIsMember: async (k, m) => (await upstash.sismember(k, m)) === 1,
@@ -37,8 +43,9 @@ export class RedisData {
         hgetall: (k) => upstash.hgetall(k),
       };
     } else {
+      if (!Bun.env.REDIS_LOCAL) throw new Error("REDIS_LOCAL is not defined");
       const local = createClient({
-        url: "redis://localhost:6379",
+        url: Bun.env.REDIS_LOCAL!,
       });
       local.on("error", (err) => {
         console.error("Redis error", err);

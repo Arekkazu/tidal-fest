@@ -1,7 +1,7 @@
 import { Redis } from "@upstash/redis";
 const redis = new Redis({
-  url: "https://loyal-racer-11296.upstash.io",
-  token: "ASwgAAIncDFlYzRmOWNjYzg0YWU0YmIzYjY3ZWIxMjI2ZGJhZDZjYnAxMTEyOTY",
+  url: "d",
+  token: "d",
 });
 
 export const existArtist = async (id: number, artist: string) => {
