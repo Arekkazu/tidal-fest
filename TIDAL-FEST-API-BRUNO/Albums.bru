@@ -1,0 +1,26 @@
+meta {
+  name: Albums
+  type: http
+  seq: 5
+}
+
+get {
+  url: https://openapi.tidal.com/v2/userCollections/203211601/relationships/albums?countryCode=US&locale=en-US&include=albums
+  body: none
+  auth: bearer
+}
+
+params:query {
+  countryCode: US
+  locale: en-US
+  include: albums
+}
+
+auth:bearer {
+  token: eyJraWQiOiJ2OU1GbFhqWSIsImFsZyI6IkVTMjU2In0.eyJ0eXBlIjoibzJfYWNjZXNzIiwidWlkIjoyMDMyMTE2MDEsInNjb3BlIjoicmVjb21tZW5kYXRpb25zLnJlYWQgY29sbGVjdGlvbi5yZWFkIHVzZXIucmVhZCBwbGF5bGlzdHMucmVhZCBzZWFyY2gucmVhZCIsImdWZXIiOjAsInNWZXIiOjAsImNpZCI6MjMwODgsImNjIjoiQ08iLCJhdCI6IlRISVJEX1BBUlRZIiwiZXhwIjoxNzY4NjA1MDQzLCJzaWQiOiJmOTJmMzliZS1lOGY0LTQxMGUtYjYyYy04MzJiMTE1OTRhNDEiLCJpc3MiOiJodHRwczovL2F1dGgudGlkYWwuY29tL3YxIn0.J3bfDwbgH24H7KqRQIptLgbbYtLvA-14CZWvehxAA7YVXAk6pw0In82wRfsyhUFMuA6HsdHVXIW30xax3wVBGA
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

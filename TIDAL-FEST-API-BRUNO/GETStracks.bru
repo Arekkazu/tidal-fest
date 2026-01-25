@@ -1,0 +1,4030 @@
+meta {
+  name: GETStracks
+  type: http
+  seq: 4
+}
+
+get {
+  url: https://openapi.tidal.com/v2/userCollections/203211601/relationships/tracks?countryCode=US&locale=en-US&include=tracks
+  body: none
+  auth: bearer
+}
+
+params:query {
+  countryCode: US
+  locale: en-US
+  include: tracks
+}
+
+auth:bearer {
+  token: eyJraWQiOiJ2OU1GbFhqWSIsImFsZyI6IkVTMjU2In0.eyJ0eXBlIjoibzJfYWNjZXNzIiwidWlkIjoyMDMyMTE2MDEsInNjb3BlIjoicmVjb21tZW5kYXRpb25zLnJlYWQgY29sbGVjdGlvbi5yZWFkIHVzZXIucmVhZCBwbGF5bGlzdHMucmVhZCBzZWFyY2gucmVhZCIsImdWZXIiOjAsInNWZXIiOjAsImNpZCI6MjMwODgsImNjIjoiQ08iLCJhdCI6IlRISVJEX1BBUlRZIiwiZXhwIjoxNzY4NjA1MDQzLCJzaWQiOiJmOTJmMzliZS1lOGY0LTQxMGUtYjYyYy04MzJiMTE1OTRhNDEiLCJpc3MiOiJodHRwczovL2F1dGgudGlkYWwuY29tL3YxIn0.J3bfDwbgH24H7KqRQIptLgbbYtLvA-14CZWvehxAA7YVXAk6pw0In82wRfsyhUFMuA6HsdHVXIW30xax3wVBGA
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  $.included[n] este devuelve un arreglo de todos los tracks
+  
+  pero estos tiene dos claves attributes y relationships3
+}
+
+example {
+  name: example
+  
+  request: {
+    url: https://openapi.tidal.com/v2/userCollections/203211601/relationships/tracks?sort=tracks.artists.name&countryCode=CO&locale=en-US&include=tracks
+    method: GET
+    mode: none
+    params:query: {
+      sort: tracks.artists.name
+      countryCode: CO
+      locale: en-US
+      include: tracks
+    }
+  }
+  
+  response: {
+    headers: {
+      content-type: application/vnd.api+json
+      transfer-encoding: chunked
+      connection: keep-alive
+      date: Fri, 09 Jan 2026 22:41:24 GMT
+      x-envoy-upstream-service-time: 46
+      server: envoy
+      cache-control: no-store
+      tidal-access-tier: THIRD_PARTY
+      tidal-security-scheme: AUTHORIZATION_CODE
+      vary: accept-encoding
+      x-cache: Miss from cloudfront
+      via: 1.1 bf606d5e4cbe98752ce9bd89d430913c.cloudfront.net (CloudFront)
+      x-amz-cf-pop: BOG51-P2
+      x-amz-cf-id: O6f-EovWsu7tG0R2E4J4E-c0DnYWHW3yDBpDe8tJ6toH-N5Esb_geg==
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+        {
+          "data": [
+            {
+              "id": "330326934",
+              "meta": {
+                "addedAt": "2025-12-07T17:15:43.737Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "156747592",
+              "meta": {
+                "addedAt": "2025-06-02T00:40:01.484Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "145098181",
+              "meta": {
+                "addedAt": "2025-04-03T04:46:08.638Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "162358159",
+              "meta": {
+                "addedAt": "2025-05-03T22:12:35.945Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "157608010",
+              "meta": {
+                "addedAt": "2025-07-01T05:31:58.771Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "318217",
+              "meta": {
+                "addedAt": "2025-08-08T16:14:55.818Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "233486",
+              "meta": {
+                "addedAt": "2025-09-03T12:24:28.193Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "233487",
+              "meta": {
+                "addedAt": "2025-09-03T12:25:45.176Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "233489",
+              "meta": {
+                "addedAt": "2025-09-03T14:58:14.815Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "233491",
+              "meta": {
+                "addedAt": "2025-09-03T15:11:21.672Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "7861193",
+              "meta": {
+                "addedAt": "2025-10-23T13:30:23.563Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "144599973",
+              "meta": {
+                "addedAt": "2025-12-23T01:41:04.828Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "448739288",
+              "meta": {
+                "addedAt": "2025-12-06T17:38:27.992Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "409406352",
+              "meta": {
+                "addedAt": "2025-04-21T09:27:24.388Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "227614740",
+              "meta": {
+                "addedAt": "2025-04-21T09:27:44.309Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "227614741",
+              "meta": {
+                "addedAt": "2025-04-21T09:27:47.941Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "227614756",
+              "meta": {
+                "addedAt": "2025-04-21T09:28:06.742Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "227614751",
+              "meta": {
+                "addedAt": "2025-04-21T09:28:09.998Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "441757793",
+              "meta": {
+                "addedAt": "2025-08-18T02:27:36.424Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "3604471",
+              "meta": {
+                "addedAt": "2025-05-25T23:18:37.152Z"
+              },
+              "type": "tracks"
+            }
+          ],
+          "included": [
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "2003 Hopeless Records, Inc."
+                },
+                "createdAt": "2020-06-10T07:17:57Z",
+                "duration": "PT4M44S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/144599973",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "USHR20323015",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.527874047548611,
+                "spotlighted": false,
+                "title": "Unholy Confessions",
+                "version": null
+              },
+              "id": "144599973",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/144599973/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/144599973/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/144599973/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/144599973/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/144599973/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/144599973/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/144599973/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/144599973/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/144599973/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/144599973/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/144599973/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "(P) 2015 Sony Music Labels Inc."
+                },
+                "createdAt": "2020-06-13T23:35:41Z",
+                "duration": "PT5M39S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/145098181",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "JPU901402674",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.42634393888565464,
+                "spotlighted": false,
+                "title": "Kisetsu Wa Tsugitsugi Shindeiku",
+                "version": null
+              },
+              "id": "145098181",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/145098181/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/145098181/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/145098181/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/145098181/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/145098181/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/145098181/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/145098181/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/145098181/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/145098181/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/145098181/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/145098181/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "(P) 2020 Sony Music Labels Inc."
+                },
+                "createdAt": "2020-09-28T14:58:18Z",
+                "duration": "PT5M28S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/156747592",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "JPU902002384",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.6368838630165533,
+                "spotlighted": false,
+                "title": "LOST IN PARADISE (Jujutsu Kaisen Ending Theme Song)",
+                "version": null
+              },
+              "id": "156747592",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/156747592/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/156747592/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/156747592/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/156747592/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/156747592/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/156747592/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/156747592/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/156747592/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/156747592/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/156747592/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/156747592/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "(P) 2004 Sony Music Labels Inc."
+                },
+                "createdAt": "2020-10-06T09:28:53Z",
+                "duration": "PT3M49S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/157608010",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "JPKS00401165",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.5423408943606561,
+                "spotlighted": false,
+                "title": "Re:Re:",
+                "version": null
+              },
+              "id": "157608010",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/157608010/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/157608010/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/157608010/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/157608010/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/157608010/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/157608010/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/157608010/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/157608010/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/157608010/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/157608010/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/157608010/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "(P) 2020 King Record Co., Ltd. under exclusive license to Sony Music Entertainment"
+                },
+                "createdAt": "2020-11-16T08:49:57Z",
+                "duration": "PT7M46S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/162358159",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "JPKI09716710",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.5803283595689075,
+                "spotlighted": false,
+                "title": "KOMM, SUSSER TOD",
+                "version": "M-10 Director's Edit Version"
+              },
+              "id": "162358159",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/162358159/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/162358159/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/162358159/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/162358159/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/162358159/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/162358159/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/162358159/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/162358159/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/162358159/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/162358159/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/162358159/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "(P) 2022 Rimas Entertainment"
+                },
+                "createdAt": "2022-05-05T09:00:24Z",
+                "duration": "PT2M59S",
+                "explicit": true,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/227614740",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "QM6MZ2214877",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.9432328536524068,
+                "spotlighted": false,
+                "title": "Me Porto Bonito",
+                "version": null
+              },
+              "id": "227614740",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/227614740/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/227614740/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/227614740/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/227614740/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/227614740/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/227614740/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/227614740/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/227614740/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/227614740/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/227614740/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/227614740/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "(P) 2022 Rimas Entertainment"
+                },
+                "createdAt": "2022-05-05T09:00:24Z",
+                "duration": "PT4M4S",
+                "explicit": true,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/227614741",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "QM6MZ2214878",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.9313760438570167,
+                "spotlighted": false,
+                "title": "Tití Me Preguntó",
+                "version": null
+              },
+              "id": "227614741",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/227614741/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/227614741/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/227614741/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/227614741/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/227614741/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/227614741/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/227614741/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/227614741/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/227614741/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/227614741/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/227614741/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "(P) 2022 Rimas Entertainment"
+                },
+                "createdAt": "2022-05-05T09:00:24Z",
+                "duration": "PT4M18S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/227614751",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "QM6MZ2214888",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.9359778901611553,
+                "spotlighted": false,
+                "title": "Ojitos Lindos",
+                "version": null
+              },
+              "id": "227614751",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/227614751/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/227614751/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/227614751/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/227614751/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/227614751/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/227614751/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/227614751/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/227614751/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/227614751/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/227614751/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/227614751/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "(P) 2022 Rimas Entertainment"
+                },
+                "createdAt": "2022-05-05T09:00:24Z",
+                "duration": "PT4M4S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/227614756",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "QM6MZ2214891",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.8632137767471029,
+                "spotlighted": false,
+                "title": "Otro Atardecer",
+                "version": null
+              },
+              "id": "227614756",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/227614756/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/227614756/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/227614756/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/227614756/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/227614756/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/227614756/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/227614756/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/227614756/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/227614756/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/227614756/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/227614756/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "℗ 2005 Warner Records Inc."
+                },
+                "createdAt": "2007-05-09T16:45:05Z",
+                "duration": "PT6M34S",
+                "explicit": true,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/233486",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "USWB10501911",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.5893333685800035,
+                "spotlighted": false,
+                "title": "Blinded in Chains",
+                "version": null
+              },
+              "id": "233486",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/233486/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/233486/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/233486/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/233486/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/233486/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/233486/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/233486/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/233486/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/233486/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/233486/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/233486/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "℗ 2005 Warner Records Inc."
+                },
+                "createdAt": "2007-05-09T16:45:05Z",
+                "duration": "PT5M12S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/233487",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "USWB10501912",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.5227635971479676,
+                "spotlighted": false,
+                "title": "Bat Country",
+                "version": null
+              },
+              "id": "233487",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/233487/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/233487/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/233487/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/233487/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/233487/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/233487/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/233487/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/233487/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/233487/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/233487/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/233487/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "℗ 2005 Warner Records Inc."
+                },
+                "createdAt": "2007-05-09T16:45:05Z",
+                "duration": "PT5M34S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/233489",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "USWB10501914",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.4481163908181246,
+                "spotlighted": false,
+                "title": "Seize the Day",
+                "version": null
+              },
+              "id": "233489",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/233489/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/233489/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/233489/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/233489/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/233489/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/233489/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/233489/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/233489/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/233489/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/233489/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/233489/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "℗ 2005 Warner Records Inc."
+                },
+                "createdAt": "2007-05-09T16:45:05Z",
+                "duration": "PT7M10S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/233491",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "USWB10501916",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.4143760922941947,
+                "spotlighted": false,
+                "title": "The Wicked End",
+                "version": null
+              },
+              "id": "233491",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/233491/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/233491/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/233491/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/233491/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/233491/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/233491/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/233491/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/233491/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/233491/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/233491/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/233491/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "℗ 2005 Warner Records Inc."
+                },
+                "createdAt": "2007-05-14T14:39:00Z",
+                "duration": "PT5M12S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/318217",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "USWB10501912",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.6614137740424098,
+                "spotlighted": false,
+                "title": "Bat Country",
+                "version": null
+              },
+              "id": "318217",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/318217/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/318217/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/318217/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/318217/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/318217/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/318217/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/318217/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/318217/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/318217/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/318217/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/318217/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "VAP INC."
+                },
+                "createdAt": "2023-11-21T17:10:13Z",
+                "duration": "PT5M6S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/330326934",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "JPVP00609902",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.3345336836336324,
+                "spotlighted": false,
+                "title": "アルミナ",
+                "version": null
+              },
+              "id": "330326934",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/330326934/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/330326934/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/330326934/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/330326934/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/330326934/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/330326934/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/330326934/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/330326934/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/330326934/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/330326934/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/330326934/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "℗ 2005 Universal Music Mexico S.A. de C.V."
+                },
+                "createdAt": "2010-04-06T16:18:40Z",
+                "duration": "PT3M6S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/3604471",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "MXF110500232",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.8424588689844129,
+                "spotlighted": false,
+                "title": "Rosa Pastel",
+                "version": null
+              },
+              "id": "3604471",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/3604471/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/3604471/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/3604471/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/3604471/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/3604471/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/3604471/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/3604471/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/3604471/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/3604471/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/3604471/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/3604471/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "(P) 2024 Rimas Entertainment LLC."
+                },
+                "createdAt": "2025-01-05T18:35:41Z",
+                "duration": "PT6M8S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/409406352",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "QM4TW2507318",
+                "mediaTags": [
+                  "DOLBY_ATMOS"
+                ],
+                "popularity": 0.6132660319891033,
+                "spotlighted": false,
+                "title": "BAILE INoLVIDABLE",
+                "version": null
+              },
+              "id": "409406352",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/409406352/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/409406352/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/409406352/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/409406352/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/409406352/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/409406352/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/409406352/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/409406352/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/409406352/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/409406352/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/409406352/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "bbno$ / broke"
+                },
+                "createdAt": "2025-06-12T17:55:29Z",
+                "duration": "PT3M30S",
+                "explicit": true,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/441757793",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "CA5KR2538047",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.5407349300302586,
+                "spotlighted": false,
+                "title": "1-800",
+                "version": null
+              },
+              "id": "441757793",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/441757793/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/441757793/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/441757793/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/441757793/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/441757793/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/441757793/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/441757793/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/441757793/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/441757793/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/441757793/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/441757793/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "2015 BABYMETAL RECORDS / Amuse Inc. under exclusive licence to Cooking Vinyl America Inc. / 5B Records"
+                },
+                "createdAt": "2025-07-17T22:15:44Z",
+                "duration": "PT4M",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/448739288",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "JPTF01209901",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.36697826321077515,
+                "spotlighted": false,
+                "title": "Headbangeeeeerrrrr!!!!!",
+                "version": null
+              },
+              "id": "448739288",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/448739288/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/448739288/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/448739288/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/448739288/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/448739288/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/448739288/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/448739288/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/448739288/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/448739288/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/448739288/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/448739288/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "℗ 2007 Warner Records Inc."
+                },
+                "createdAt": "2011-09-12T23:04:19Z",
+                "duration": "PT8M1S",
+                "explicit": true,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/7861193",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "USWB10704000",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.6929842145571201,
+                "spotlighted": false,
+                "title": "A Little Piece of Heaven",
+                "version": null
+              },
+              "id": "7861193",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/7861193/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/7861193/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/7861193/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/7861193/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/7861193/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/7861193/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/7861193/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/7861193/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/7861193/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/7861193/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/7861193/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            }
+          ],
+          "links": {
+            "meta": {
+              "nextCursor": "3nI1Esi"
+            },
+            "next": "/userCollections/203211601/relationships/tracks?include=tracks&countryCode=CO&sort=tracks.artists.name&locale=en-US&page%5Bcursor%5D=3nI1Esi",
+            "self": "/userCollections/203211601/relationships/tracks?include=tracks&countryCode=CO&sort=tracks.artists.name&locale=en-US"
+          }
+        }
+      '''
+    }
+  }
+}
+
+example {
+  name: example (1)
+  
+  request: {
+    url: https://openapi.tidal.com/v2/userCollections/203211601/relationships/tracks?sort=tracks.artists.name&countryCode=CO&locale=en-US&include=tracks
+    method: GET
+    mode: none
+    params:query: {
+      sort: tracks.artists.name
+      countryCode: CO
+      locale: en-US
+      include: tracks
+    }
+  }
+  
+  response: {
+    headers: {
+      content-type: application/vnd.api+json
+      transfer-encoding: chunked
+      connection: keep-alive
+      date: Fri, 09 Jan 2026 22:41:24 GMT
+      x-envoy-upstream-service-time: 46
+      server: envoy
+      cache-control: no-store
+      tidal-access-tier: THIRD_PARTY
+      tidal-security-scheme: AUTHORIZATION_CODE
+      vary: accept-encoding
+      x-cache: Miss from cloudfront
+      via: 1.1 bf606d5e4cbe98752ce9bd89d430913c.cloudfront.net (CloudFront)
+      x-amz-cf-pop: BOG51-P2
+      x-amz-cf-id: O6f-EovWsu7tG0R2E4J4E-c0DnYWHW3yDBpDe8tJ6toH-N5Esb_geg==
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+        {
+          "data": [
+            {
+              "id": "330326934",
+              "meta": {
+                "addedAt": "2025-12-07T17:15:43.737Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "156747592",
+              "meta": {
+                "addedAt": "2025-06-02T00:40:01.484Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "145098181",
+              "meta": {
+                "addedAt": "2025-04-03T04:46:08.638Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "162358159",
+              "meta": {
+                "addedAt": "2025-05-03T22:12:35.945Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "157608010",
+              "meta": {
+                "addedAt": "2025-07-01T05:31:58.771Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "318217",
+              "meta": {
+                "addedAt": "2025-08-08T16:14:55.818Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "233486",
+              "meta": {
+                "addedAt": "2025-09-03T12:24:28.193Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "233487",
+              "meta": {
+                "addedAt": "2025-09-03T12:25:45.176Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "233489",
+              "meta": {
+                "addedAt": "2025-09-03T14:58:14.815Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "233491",
+              "meta": {
+                "addedAt": "2025-09-03T15:11:21.672Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "7861193",
+              "meta": {
+                "addedAt": "2025-10-23T13:30:23.563Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "144599973",
+              "meta": {
+                "addedAt": "2025-12-23T01:41:04.828Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "448739288",
+              "meta": {
+                "addedAt": "2025-12-06T17:38:27.992Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "409406352",
+              "meta": {
+                "addedAt": "2025-04-21T09:27:24.388Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "227614740",
+              "meta": {
+                "addedAt": "2025-04-21T09:27:44.309Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "227614741",
+              "meta": {
+                "addedAt": "2025-04-21T09:27:47.941Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "227614756",
+              "meta": {
+                "addedAt": "2025-04-21T09:28:06.742Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "227614751",
+              "meta": {
+                "addedAt": "2025-04-21T09:28:09.998Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "441757793",
+              "meta": {
+                "addedAt": "2025-08-18T02:27:36.424Z"
+              },
+              "type": "tracks"
+            },
+            {
+              "id": "3604471",
+              "meta": {
+                "addedAt": "2025-05-25T23:18:37.152Z"
+              },
+              "type": "tracks"
+            }
+          ],
+          "included": [
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "2003 Hopeless Records, Inc."
+                },
+                "createdAt": "2020-06-10T07:17:57Z",
+                "duration": "PT4M44S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/144599973",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "USHR20323015",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.527874047548611,
+                "spotlighted": false,
+                "title": "Unholy Confessions",
+                "version": null
+              },
+              "id": "144599973",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/144599973/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/144599973/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/144599973/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/144599973/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/144599973/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/144599973/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/144599973/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/144599973/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/144599973/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/144599973/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/144599973/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "(P) 2015 Sony Music Labels Inc."
+                },
+                "createdAt": "2020-06-13T23:35:41Z",
+                "duration": "PT5M39S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/145098181",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "JPU901402674",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.42634393888565464,
+                "spotlighted": false,
+                "title": "Kisetsu Wa Tsugitsugi Shindeiku",
+                "version": null
+              },
+              "id": "145098181",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/145098181/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/145098181/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/145098181/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/145098181/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/145098181/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/145098181/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/145098181/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/145098181/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/145098181/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/145098181/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/145098181/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "(P) 2020 Sony Music Labels Inc."
+                },
+                "createdAt": "2020-09-28T14:58:18Z",
+                "duration": "PT5M28S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/156747592",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "JPU902002384",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.6368838630165533,
+                "spotlighted": false,
+                "title": "LOST IN PARADISE (Jujutsu Kaisen Ending Theme Song)",
+                "version": null
+              },
+              "id": "156747592",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/156747592/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/156747592/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/156747592/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/156747592/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/156747592/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/156747592/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/156747592/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/156747592/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/156747592/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/156747592/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/156747592/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "(P) 2004 Sony Music Labels Inc."
+                },
+                "createdAt": "2020-10-06T09:28:53Z",
+                "duration": "PT3M49S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/157608010",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "JPKS00401165",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.5423408943606561,
+                "spotlighted": false,
+                "title": "Re:Re:",
+                "version": null
+              },
+              "id": "157608010",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/157608010/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/157608010/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/157608010/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/157608010/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/157608010/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/157608010/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/157608010/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/157608010/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/157608010/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/157608010/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/157608010/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "(P) 2020 King Record Co., Ltd. under exclusive license to Sony Music Entertainment"
+                },
+                "createdAt": "2020-11-16T08:49:57Z",
+                "duration": "PT7M46S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/162358159",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "JPKI09716710",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.5803283595689075,
+                "spotlighted": false,
+                "title": "KOMM, SUSSER TOD",
+                "version": "M-10 Director's Edit Version"
+              },
+              "id": "162358159",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/162358159/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/162358159/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/162358159/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/162358159/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/162358159/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/162358159/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/162358159/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/162358159/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/162358159/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/162358159/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/162358159/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "(P) 2022 Rimas Entertainment"
+                },
+                "createdAt": "2022-05-05T09:00:24Z",
+                "duration": "PT2M59S",
+                "explicit": true,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/227614740",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "QM6MZ2214877",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.9432328536524068,
+                "spotlighted": false,
+                "title": "Me Porto Bonito",
+                "version": null
+              },
+              "id": "227614740",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/227614740/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/227614740/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/227614740/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/227614740/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/227614740/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/227614740/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/227614740/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/227614740/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/227614740/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/227614740/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/227614740/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "(P) 2022 Rimas Entertainment"
+                },
+                "createdAt": "2022-05-05T09:00:24Z",
+                "duration": "PT4M4S",
+                "explicit": true,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/227614741",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "QM6MZ2214878",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.9313760438570167,
+                "spotlighted": false,
+                "title": "Tití Me Preguntó",
+                "version": null
+              },
+              "id": "227614741",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/227614741/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/227614741/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/227614741/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/227614741/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/227614741/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/227614741/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/227614741/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/227614741/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/227614741/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/227614741/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/227614741/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "(P) 2022 Rimas Entertainment"
+                },
+                "createdAt": "2022-05-05T09:00:24Z",
+                "duration": "PT4M18S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/227614751",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "QM6MZ2214888",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.9359778901611553,
+                "spotlighted": false,
+                "title": "Ojitos Lindos",
+                "version": null
+              },
+              "id": "227614751",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/227614751/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/227614751/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/227614751/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/227614751/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/227614751/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/227614751/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/227614751/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/227614751/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/227614751/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/227614751/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/227614751/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "(P) 2022 Rimas Entertainment"
+                },
+                "createdAt": "2022-05-05T09:00:24Z",
+                "duration": "PT4M4S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/227614756",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "QM6MZ2214891",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.8632137767471029,
+                "spotlighted": false,
+                "title": "Otro Atardecer",
+                "version": null
+              },
+              "id": "227614756",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/227614756/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/227614756/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/227614756/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/227614756/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/227614756/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/227614756/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/227614756/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/227614756/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/227614756/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/227614756/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/227614756/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "℗ 2005 Warner Records Inc."
+                },
+                "createdAt": "2007-05-09T16:45:05Z",
+                "duration": "PT6M34S",
+                "explicit": true,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/233486",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "USWB10501911",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.5893333685800035,
+                "spotlighted": false,
+                "title": "Blinded in Chains",
+                "version": null
+              },
+              "id": "233486",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/233486/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/233486/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/233486/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/233486/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/233486/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/233486/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/233486/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/233486/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/233486/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/233486/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/233486/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "℗ 2005 Warner Records Inc."
+                },
+                "createdAt": "2007-05-09T16:45:05Z",
+                "duration": "PT5M12S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/233487",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "USWB10501912",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.5227635971479676,
+                "spotlighted": false,
+                "title": "Bat Country",
+                "version": null
+              },
+              "id": "233487",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/233487/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/233487/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/233487/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/233487/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/233487/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/233487/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/233487/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/233487/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/233487/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/233487/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/233487/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "℗ 2005 Warner Records Inc."
+                },
+                "createdAt": "2007-05-09T16:45:05Z",
+                "duration": "PT5M34S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/233489",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "USWB10501914",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.4481163908181246,
+                "spotlighted": false,
+                "title": "Seize the Day",
+                "version": null
+              },
+              "id": "233489",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/233489/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/233489/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/233489/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/233489/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/233489/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/233489/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/233489/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/233489/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/233489/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/233489/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/233489/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "℗ 2005 Warner Records Inc."
+                },
+                "createdAt": "2007-05-09T16:45:05Z",
+                "duration": "PT7M10S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/233491",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "USWB10501916",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.4143760922941947,
+                "spotlighted": false,
+                "title": "The Wicked End",
+                "version": null
+              },
+              "id": "233491",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/233491/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/233491/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/233491/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/233491/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/233491/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/233491/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/233491/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/233491/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/233491/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/233491/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/233491/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "℗ 2005 Warner Records Inc."
+                },
+                "createdAt": "2007-05-14T14:39:00Z",
+                "duration": "PT5M12S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/318217",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "USWB10501912",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.6614137740424098,
+                "spotlighted": false,
+                "title": "Bat Country",
+                "version": null
+              },
+              "id": "318217",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/318217/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/318217/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/318217/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/318217/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/318217/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/318217/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/318217/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/318217/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/318217/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/318217/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/318217/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "VAP INC."
+                },
+                "createdAt": "2023-11-21T17:10:13Z",
+                "duration": "PT5M6S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/330326934",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "JPVP00609902",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.3345336836336324,
+                "spotlighted": false,
+                "title": "アルミナ",
+                "version": null
+              },
+              "id": "330326934",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/330326934/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/330326934/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/330326934/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/330326934/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/330326934/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/330326934/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/330326934/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/330326934/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/330326934/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/330326934/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/330326934/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "℗ 2005 Universal Music Mexico S.A. de C.V."
+                },
+                "createdAt": "2010-04-06T16:18:40Z",
+                "duration": "PT3M6S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/3604471",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "MXF110500232",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.8424588689844129,
+                "spotlighted": false,
+                "title": "Rosa Pastel",
+                "version": null
+              },
+              "id": "3604471",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/3604471/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/3604471/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/3604471/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/3604471/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/3604471/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/3604471/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/3604471/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/3604471/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/3604471/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/3604471/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/3604471/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "(P) 2024 Rimas Entertainment LLC."
+                },
+                "createdAt": "2025-01-05T18:35:41Z",
+                "duration": "PT6M8S",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/409406352",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "QM4TW2507318",
+                "mediaTags": [
+                  "DOLBY_ATMOS"
+                ],
+                "popularity": 0.6132660319891033,
+                "spotlighted": false,
+                "title": "BAILE INoLVIDABLE",
+                "version": null
+              },
+              "id": "409406352",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/409406352/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/409406352/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/409406352/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/409406352/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/409406352/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/409406352/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/409406352/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/409406352/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/409406352/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/409406352/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/409406352/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "bbno$ / broke"
+                },
+                "createdAt": "2025-06-12T17:55:29Z",
+                "duration": "PT3M30S",
+                "explicit": true,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/441757793",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "CA5KR2538047",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.5407349300302586,
+                "spotlighted": false,
+                "title": "1-800",
+                "version": null
+              },
+              "id": "441757793",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/441757793/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/441757793/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/441757793/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/441757793/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/441757793/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/441757793/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/441757793/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/441757793/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/441757793/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/441757793/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/441757793/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "2015 BABYMETAL RECORDS / Amuse Inc. under exclusive licence to Cooking Vinyl America Inc. / 5B Records"
+                },
+                "createdAt": "2025-07-17T22:15:44Z",
+                "duration": "PT4M",
+                "explicit": false,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/448739288",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "JPTF01209901",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.36697826321077515,
+                "spotlighted": false,
+                "title": "Headbangeeeeerrrrr!!!!!",
+                "version": null
+              },
+              "id": "448739288",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/448739288/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/448739288/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/448739288/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/448739288/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/448739288/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/448739288/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/448739288/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/448739288/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/448739288/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/448739288/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/448739288/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            },
+            {
+              "attributes": {
+                "accessType": "PUBLIC",
+                "availability": [
+                  "STREAM",
+                  "DJ"
+                ],
+                "copyright": {
+                  "text": "℗ 2007 Warner Records Inc."
+                },
+                "createdAt": "2011-09-12T23:04:19Z",
+                "duration": "PT8M1S",
+                "explicit": true,
+                "externalLinks": [
+                  {
+                    "href": "https://tidal.com/browse/track/7861193",
+                    "meta": {
+                      "type": "TIDAL_SHARING"
+                    }
+                  }
+                ],
+                "isrc": "USWB10704000",
+                "mediaTags": [
+                  "LOSSLESS"
+                ],
+                "popularity": 0.6929842145571201,
+                "spotlighted": false,
+                "title": "A Little Piece of Heaven",
+                "version": null
+              },
+              "id": "7861193",
+              "relationships": {
+                "albums": {
+                  "links": {
+                    "self": "/tracks/7861193/relationships/albums?countryCode=CO&locale=en-US"
+                  }
+                },
+                "artists": {
+                  "links": {
+                    "self": "/tracks/7861193/relationships/artists?countryCode=CO&locale=en-US"
+                  }
+                },
+                "genres": {
+                  "links": {
+                    "self": "/tracks/7861193/relationships/genres?countryCode=CO&locale=en-US"
+                  }
+                },
+                "lyrics": {
+                  "links": {
+                    "self": "/tracks/7861193/relationships/lyrics?countryCode=CO&locale=en-US"
+                  }
+                },
+                "owners": {
+                  "links": {
+                    "self": "/tracks/7861193/relationships/owners?countryCode=CO&locale=en-US"
+                  }
+                },
+                "providers": {
+                  "links": {
+                    "self": "/tracks/7861193/relationships/providers?countryCode=CO&locale=en-US"
+                  }
+                },
+                "radio": {
+                  "links": {
+                    "self": "/tracks/7861193/relationships/radio?countryCode=CO&locale=en-US"
+                  }
+                },
+                "shares": {
+                  "links": {
+                    "self": "/tracks/7861193/relationships/shares?countryCode=CO&locale=en-US"
+                  }
+                },
+                "similarTracks": {
+                  "links": {
+                    "self": "/tracks/7861193/relationships/similarTracks?countryCode=CO&locale=en-US"
+                  }
+                },
+                "sourceFile": {
+                  "links": {
+                    "self": "/tracks/7861193/relationships/sourceFile?countryCode=CO&locale=en-US"
+                  }
+                },
+                "trackStatistics": {
+                  "links": {
+                    "self": "/tracks/7861193/relationships/trackStatistics?countryCode=CO&locale=en-US"
+                  }
+                }
+              },
+              "type": "tracks"
+            }
+          ],
+          "links": {
+            "meta": {
+              "nextCursor": "3nI1Esi"
+            },
+            "next": "/userCollections/203211601/relationships/tracks?include=tracks&countryCode=CO&sort=tracks.artists.name&locale=en-US&page%5Bcursor%5D=3nI1Esi",
+            "self": "/userCollections/203211601/relationships/tracks?include=tracks&countryCode=CO&sort=tracks.artists.name&locale=en-US"
+          }
+        }
+      '''
+    }
+  }
+}
