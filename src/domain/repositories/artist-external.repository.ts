@@ -4,8 +4,14 @@ import {
 } from "../../data/tidal-api/tidalRequest.data";
 
 export abstract class ArtistExternalRepository {
-  abstract getArtistFromTrack(track: string): Promise<string[]>;
-  abstract getArtistFromAlbum(track: string): Promise<string[]>;
+  abstract getArtistFromTrack(
+    client: TidalApiClient,
+    track: string,
+  ): Promise<string[]>;
+  abstract getArtistFromAlbum(
+    client: TidalApiClient,
+    album: string,
+  ): Promise<string[]>;
   abstract getUserInformation(client: TidalApiClient): Promise<number>;
   abstract getTracksFromUsersCollections(
     client: TidalApiClient,

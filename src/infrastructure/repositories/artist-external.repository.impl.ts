@@ -9,14 +9,26 @@ export class ArtistExternalRepositoryImpl implements ArtistExternalRepository {
   constructor(
     private readonly artistExternalDataSource: ArtistsDatasourceExternal,
   ) {}
-  getArtistFromTrack(track: string): Promise<string[]> {
-    throw new Error("Method not implemented.");
+  async getArtistFromTrack(
+    client: TidalApiClient,
+    track: string,
+  ): Promise<string[]> {
+    return await this.artistExternalDataSource.getArtistFromTrack(
+      client,
+      track,
+    );
   }
-  getArtistFromAlbum(track: string): Promise<string[]> {
-    throw new Error("Method not implemented.");
+  async getArtistFromAlbum(
+    client: TidalApiClient,
+    album: string,
+  ): Promise<string[]> {
+    return await this.artistExternalDataSource.getArtistFromAlbum(
+      client,
+      album,
+    );
   }
-  getUserInformation(client: TidalApiClient): Promise<number> {
-    return this.artistExternalDataSource.getUserInformation(client);
+  async getUserInformation(client: TidalApiClient): Promise<number> {
+    return await this.artistExternalDataSource.getUserInformation(client);
   }
   async getTracksFromUsersCollections(
     client: TidalApiClient,

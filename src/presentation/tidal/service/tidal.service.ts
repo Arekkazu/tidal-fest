@@ -5,9 +5,11 @@ import { TidalApiClient } from "../../../data/tidal-api/tidalRequest.data.js";
 import { decodeToken } from "../../../config/jwt.helper.js";
 import { TidalTokens } from "../controller/tidal.controller.js";
 import { ArtistExternalRepository } from "../../../domain/repositories/artist-external.repository.js";
-import { ArtistPersistenceRepository } from "../../../domain/repositories/artist-persistence.datasource.js";
+import { ArtistPersistenceRepository } from "../../../domain/repositories/artist-persistence.repository.js";
 import { ArtistStatsRepository } from "../../../domain/repositories/artist-stats.datasource.js";
 import { link } from "fs";
+import { Album } from "../../../domain/entity/albums.entity.js";
+import { sleep } from "bun";
 
 export class TidalService {
   constructor(
@@ -122,14 +124,85 @@ export class TidalService {
         userId,
         "",
       );
-    const AlbumsArtist =
-      await this.artistExternalRepository.getAlbumsFromUserCollections(
-        clientTidal,
-        userId,
-        "",
-      );
-
-    //console.log(JSON.stringify(AlbumsArtist));
+    const albumsFromUser = await this.calculateAlbums(userId, clientTidal);
+    console.log(albumsFromUser);
     //console.log(JSON.stringify(Tracksartist));
+  }
+
+  private async calculateTracks(id: number, clientTidal: TidalApiClient) {
+    let NextUrl: string = "";
+    while (true) {
+      const TracksArtist =
+        await this.artistExternalRepository.getTracksFromUsersCollections(
+          clientTidal,
+          id,
+          NextUrl,
+        );
+      const { included } = TracksArtist;
+      for (let tracks = 0; tracks < included.length; tracks++) {
+        const artistIDLinkFromTrack =
+          included[tracks].relationships.artists.links.self;
+        let existingArtistFromDB: Album | null =
+          await this.artistPersistenceRepository.getArtistFromAlbum(
+            artistIDLinkFromTrack,
+          );
+        if (!existingArtistFromDB) {
+          const artistID: string = artistIDLinkFromTrack.match(/\/\d+.*$/)[0];
+          const artistNamesFromExternalData =
+            await this.artistExternalRepository.getArtistFromAlbum(
+              clientTidal,
+              artistID,
+            );
+          existingArtistFromDB =
+            await this.artistPersistenceRepository.updateArtistFromAlbum(
+              artistIDLinkFromTrack,
+              artistNamesFromExternalData,
+            );
+        }
+        await sleep(500);
+      }
+    }
+  }
+  private async calculateAlbums(id: number, clientTidal: TidalApiClient) {
+    let NextUrl: string = "";
+    while (true) {
+      const AlbumsArtist =
+        await this.artistExternalRepository.getAlbumsFromUserCollections(
+          clientTidal,
+          id,
+          NextUrl,
+        );
+      //console.log(JSON.stringify(AlbumsArtist));
+      const { included } = AlbumsArtist;
+      for (let albums = 0; albums < included.length; albums++) {
+        const artistIDLinkFromAlbum =
+          included[albums].relationships.artists.links.self;
+
+        let existingArtistFromDB: Album | null =
+          await this.artistPersistenceRepository.getArtistFromAlbum(
+            artistIDLinkFromAlbum,
+          );
+
+        if (!existingArtistFromDB) {
+          const artistID: string = artistIDLinkFromAlbum.match(/\/\d+.*$/)[0];
+          const artistNamesFromExternalData =
+            await this.artistExternalRepository.getArtistFromAlbum(
+              clientTidal,
+              artistID,
+            );
+          existingArtistFromDB =
+            await this.artistPersistenceRepository.updateArtistFromAlbum(
+              artistIDLinkFromAlbum,
+              artistNamesFromExternalData,
+            );
+          console.log(existingArtistFromDB);
+        }
+        await sleep(500);
+      }
+      if (!AlbumsArtist.linkNext) {
+        break;
+      }
+      NextUrl = AlbumsArtist.linkNext;
+    }
   }
 }

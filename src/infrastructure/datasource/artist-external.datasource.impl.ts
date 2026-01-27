@@ -54,9 +54,10 @@ export class ArtistExternalDataSourceImpl implements ArtistsDatasourceExternal {
     const albumsResponse = await client.getAlbumsFromCollection(id, link);
 
     if (!albumsResponse.ok) {
-      throw new Error("Failed to fetch albums from user collections");
+      throw new Error(albumsResponse.error.message);
     }
     const { included, linkNext } = albumsResponse.data;
+
     return {
       included,
       linkNext,

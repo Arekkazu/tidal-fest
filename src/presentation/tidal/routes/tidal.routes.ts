@@ -5,7 +5,7 @@ import { ArtistExternalRepositoryImpl } from "../../../infrastructure/repositori
 import { ArtistExternalDataSourceImpl } from "../../../infrastructure/datasource/artist-external.datasource.impl.js";
 import { ArtistStatsDataSourceImpl } from "../../../infrastructure/datasource/artist-stats.datasource.impl.js";
 import { ArtistStatsRepositoryImpl } from "../../../infrastructure/repositories/artist-stats.datasource.impl.js";
-import { ArtistPersistenceRepositoryImpl } from "../../../infrastructure/repositories/artist-persistence.datasource.impl.js";
+import { ArtistPersistenceRepositoryImpl } from "../../../infrastructure/repositories/artist-persistence.repository.impl.js";
 import { ArtistPersistenceDataSourceImpl } from "../../../infrastructure/datasource/artist-persistence.datasource.impl.js";
 export class TidalRoutes {
   static get routes(): Router {

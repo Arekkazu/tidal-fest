@@ -60,6 +60,7 @@ export class TidalController {
         pkceStore,
         tidalConfig,
       );
+      console.log(tokens.access_token);
       const clientTidal = new TidalApiClient(tokens.access_token);
       await this.tidalService.calculingFest(clientTidal);
       //const TidalFest = await this.tidalService.calculingFest(tokens);

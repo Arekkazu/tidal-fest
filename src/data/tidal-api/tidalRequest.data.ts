@@ -5,7 +5,7 @@ import { TidalApiError, handleAxiosError } from "./tidalRequest.Errors.js";
 
 export interface TidalApiData {
   included: any[];
-  linkNext: string | null;
+  linkNext: string | null | undefined;
 }
 
 export class TidalApiClient {
