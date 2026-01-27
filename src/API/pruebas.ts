@@ -200,6 +200,7 @@ async function getTracks(id: number) {
       await sleep(500);
       const nameArtist: string | undefined =
         existingArtist?.artist_tracks[0]?.artist.name;
+      console.log(existingArtist?.artist_tracks);
       if (nameArtist) {
         if (!(await existArtist(id, nameArtist))) {
           await saveArtist(id, nameArtist);

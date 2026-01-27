@@ -27,10 +27,13 @@ export class ArtistExternalDataSourceImpl implements ArtistsDatasourceExternal {
   }
   async getUserInformation(client: TidalApiClient): Promise<number> {
     const userResponse = await client.getMe();
+
     if (!userResponse.ok) {
       throw new Error("Failed to fetch user information");
     }
-    return userResponse.data.id;
+    const { data } = userResponse;
+
+    return data.data.id;
   }
   async getTracksFromUsersCollections(
     client: TidalApiClient,
@@ -49,11 +52,11 @@ export class ArtistExternalDataSourceImpl implements ArtistsDatasourceExternal {
     link?: string,
   ): Promise<TidalApiData> {
     const albumsResponse = await client.getAlbumsFromCollection(id, link);
+
     if (!albumsResponse.ok) {
       throw new Error("Failed to fetch albums from user collections");
     }
     const { included, linkNext } = albumsResponse.data;
-
     return {
       included,
       linkNext,

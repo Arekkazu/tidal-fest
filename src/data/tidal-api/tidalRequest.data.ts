@@ -107,7 +107,7 @@ export class TidalApiClient {
         included: response.data.included,
         linkNext: response.data.links.next,
       };
-      return { ok: true, data: response.data.include };
+      return { ok: true, data };
     } catch (error) {
       return { ok: false, error: handleAxiosError(error) };
     }

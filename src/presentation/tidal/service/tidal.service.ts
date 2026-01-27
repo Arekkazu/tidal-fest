@@ -7,6 +7,7 @@ import { TidalTokens } from "../controller/tidal.controller.js";
 import { ArtistExternalRepository } from "../../../domain/repositories/artist-external.repository.js";
 import { ArtistPersistenceRepository } from "../../../domain/repositories/artist-persistence.datasource.js";
 import { ArtistStatsRepository } from "../../../domain/repositories/artist-stats.datasource.js";
+import { link } from "fs";
 
 export class TidalService {
   constructor(
@@ -111,11 +112,24 @@ export class TidalService {
   async calculingFest(clientTidal: TidalApiClient) {
     const userId: number =
       await this.artistExternalRepository.getUserInformation(clientTidal);
-    const artist =
+    console.log(userId);
+    /*
+      Esto tiene dos claves included y linkNext
+    */
+    const Tracksartist =
+      await this.artistExternalRepository.getTracksFromUsersCollections(
+        clientTidal,
+        userId,
+        "",
+      );
+    const AlbumsArtist =
       await this.artistExternalRepository.getAlbumsFromUserCollections(
         clientTidal,
         userId,
         "",
       );
+
+    //console.log(JSON.stringify(AlbumsArtist));
+    //console.log(JSON.stringify(Tracksartist));
   }
 }
