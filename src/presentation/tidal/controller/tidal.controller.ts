@@ -64,15 +64,7 @@ export class TidalController {
       await this.tidalService.calculingFest(clientTidal);
       //const TidalFest = await this.tidalService.calculingFest(tokens);
       res.status(200).json({
-        success: true,
-        tokens: {
-          access_token: tokens.access_token,
-          refresh_token: tokens.refresh_token,
-          expires_in: tokens.expires_in,
-          scope: tokens.scope,
-          token_type: tokens.token_type,
-        },
-        message: "¡Autorización exitosa con TIDAL!",
+        data: "Esta funcion esta en desarrollo",
       });
     } catch (error: any) {
       console.error(" Error en callback TIDAL:", error);

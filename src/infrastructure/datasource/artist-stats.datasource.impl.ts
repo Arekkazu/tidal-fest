@@ -2,7 +2,7 @@ import type { ArtistsDatasourceStats } from "../../domain/datasource/artist-stat
 import type { ArtistsInformation } from "../../domain/entity/artist.entity.js";
 import type { Stats } from "../../domain/entity/stats.entity.js";
 
-export class ArtistDataSourceStatsImpl implements ArtistsDatasourceStats {
+export class ArtistStatsDataSourceImpl implements ArtistsDatasourceStats {
   existArtist(id: number): Promise<boolean> {
     throw new Error("Method not implemented.");
   }

@@ -4,8 +4,17 @@ import type { TidalConfig } from "../TidalConfig.Class.js";
 import { TidalApiClient } from "../../../data/tidal-api/tidalRequest.data.js";
 import { decodeToken } from "../../../config/jwt.helper.js";
 import { TidalTokens } from "../controller/tidal.controller.js";
+import { ArtistExternalRepository } from "../../../domain/repositories/artist-external.repository.js";
+import { ArtistPersistenceRepository } from "../../../domain/repositories/artist-persistence.datasource.js";
+import { ArtistStatsRepository } from "../../../domain/repositories/artist-stats.datasource.js";
 
 export class TidalService {
+  constructor(
+    private readonly artistExternalRepository: ArtistExternalRepository,
+    private readonly artistPersistenceRepository: ArtistPersistenceRepository,
+    private readonly artistStatsRepository: ArtistStatsRepository,
+  ) {}
+
   generateAuthURL(pkceStore: PkceStore, tidalConfig: TidalConfig): string {
     pkceStore.clean();
 
@@ -100,6 +109,13 @@ export class TidalService {
 
   // OPERACIONES
   async calculingFest(clientTidal: TidalApiClient) {
-    console.log(await clientTidal.getMe());
+    const userId: number =
+      await this.artistExternalRepository.getUserInformation(clientTidal);
+    const artist =
+      await this.artistExternalRepository.getAlbumsFromUserCollections(
+        clientTidal,
+        userId,
+        "",
+      );
   }
 }

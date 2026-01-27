@@ -1,4 +1,7 @@
-import { TidalApiClient } from "../../data/tidal-api/tidalRequest.data";
+import {
+  TidalApiClient,
+  TidalApiData,
+} from "../../data/tidal-api/tidalRequest.data";
 
 export abstract class ArtistsDatasourceExternal {
   abstract getArtistFromTrack(
@@ -13,9 +16,11 @@ export abstract class ArtistsDatasourceExternal {
   abstract getTracksFromUsersCollections(
     client: TidalApiClient,
     id: number,
-  ): Promise<number>;
+    link?: string,
+  ): Promise<TidalApiData>;
   abstract getAlbumsFromUserCollections(
     client: TidalApiClient,
     id: number,
-  ): Promise<number>;
+    link?: string,
+  ): Promise<TidalApiData>;
 }

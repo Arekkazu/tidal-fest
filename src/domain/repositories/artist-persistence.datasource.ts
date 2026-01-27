@@ -1,7 +1,7 @@
 import type { Album } from "../entity/albums.entity.js";
 import type { Track } from "../entity/track.entity.js";
 
-export abstract class ArtistRepositoryPersistence {
+export abstract class ArtistPersistenceRepository {
   abstract getArtistFromTrack(track: string): Promise<Track>;
   abstract getArtistFromAlbum(album: string): Promise<Album>;
   abstract updateArtistFromTrack(track: string): Promise<Track>;

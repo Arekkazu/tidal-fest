@@ -1,7 +1,10 @@
-import { TidalApiClient } from "../../data/tidal-api/tidalRequest.data.js";
+import {
+  TidalApiClient,
+  TidalApiData,
+} from "../../data/tidal-api/tidalRequest.data.js";
 import type { ArtistsDatasourceExternal } from "../../domain/datasource/artist-external.datasource.js";
 
-export class ArtistDataSourceExternalImpl implements ArtistsDatasourceExternal {
+export class ArtistExternalDataSourceImpl implements ArtistsDatasourceExternal {
   async getArtistFromTrack(
     client: TidalApiClient,
     track: string,
@@ -27,13 +30,13 @@ export class ArtistDataSourceExternalImpl implements ArtistsDatasourceExternal {
     if (!userResponse.ok) {
       throw new Error("Failed to fetch user information");
     }
-    console.log(userResponse);
     return userResponse.data.id;
   }
   async getTracksFromUsersCollections(
     client: TidalApiClient,
     id: number,
-  ): Promise<number> {
+    link?: string | undefined,
+  ): Promise<TidalApiData> {
     const tracksResponse = await client.getTracksFromCollection(id);
     if (!tracksResponse.ok) {
       throw new Error("Failed to fetch tracks from user collections");
@@ -43,14 +46,17 @@ export class ArtistDataSourceExternalImpl implements ArtistsDatasourceExternal {
   async getAlbumsFromUserCollections(
     client: TidalApiClient,
     id: number,
-  ): Promise<number> {
-    /*
-    const albumsResponse = await client.getAlb(id);
+    link?: string,
+  ): Promise<TidalApiData> {
+    const albumsResponse = await client.getAlbumsFromCollection(id, link);
     if (!albumsResponse.ok) {
       throw new Error("Failed to fetch albums from user collections");
     }
-    return albumsResponse.data;
-    */
-    return 0;
+    const { included, linkNext } = albumsResponse.data;
+
+    return {
+      included,
+      linkNext,
+    };
   }
 }

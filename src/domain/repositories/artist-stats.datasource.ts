@@ -1,7 +1,7 @@
 import type { ArtistsInformation } from "../entity/artist.entity.js";
 import type { Stats } from "../entity/stats.entity.js";
 
-export abstract class ArtistRepositoryStats {
+export abstract class ArtistStatsRepository {
   abstract existArtist(id: number): Promise<boolean>;
   abstract deleteAllFromUserId(id: number): Promise<void>;
   abstract saveArtist(id: number, artist: string): Promise<void>;

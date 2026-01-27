@@ -2,7 +2,7 @@ import type { ArtistsDatasourcePersistence } from "../../domain/datasource/artis
 import type { Album } from "../../domain/entity/albums.entity.js";
 import type { Track } from "../../domain/entity/track.entity.js";
 
-export class ArtistDataSourcePersistenceImpl implements ArtistsDatasourcePersistence {
+export class ArtistPersistenceDataSourceImpl implements ArtistsDatasourcePersistence {
   getArtistFromTrack(track: string): Promise<Track> {
     throw new Error("Method not implemented.");
   }

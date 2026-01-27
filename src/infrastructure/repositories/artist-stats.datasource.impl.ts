@@ -1,9 +1,9 @@
 import type { ArtistsDatasourceStats } from "../../domain/datasource/artist-stats.datasource.js";
 import type { ArtistsInformation } from "../../domain/entity/artist.entity.js";
 import type { Stats } from "../../domain/entity/stats.entity.js";
-import type { ArtistRepositoryStats } from "../../domain/repositories/artist-stats.datasource.js";
+import type { ArtistStatsRepository } from "../../domain/repositories/artist-stats.datasource.js";
 
-export class ArtistRepositoryStatsImpl implements ArtistRepositoryStats {
+export class ArtistStatsRepositoryImpl implements ArtistStatsRepository {
   constructor(private readonly artistDatasourceStats: ArtistsDatasourceStats) {}
 
   existArtist(id: number): Promise<boolean> {
