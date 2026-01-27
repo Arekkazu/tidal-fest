@@ -67,7 +67,7 @@ export class TidalApiClient {
     }
   }
 
-  async getTracksFromCollection(id: string): Promise<Result<any>> {
+  async getTracksFromCollection(id: number): Promise<Result<any>> {
     try {
       const response = await this.client.get(
         `/userCollections/${id}/relationships/tracks?countryCode=CO`,

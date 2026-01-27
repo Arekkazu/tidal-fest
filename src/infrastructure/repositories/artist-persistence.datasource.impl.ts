@@ -8,15 +8,15 @@ export class ArtistRepositoryPersistenceImpl implements ArtistRepositoryPersiste
     private readonly artistDatasourcePersistence: ArtistsDatasourcePersistence,
   ) {}
   getArtistFromTrack(track: string): Promise<Track> {
-    throw new Error("Method not implemented.");
+    return this.artistDatasourcePersistence.getArtistFromTrack(track);
   }
   getArtistFromAlbum(album: string): Promise<Album> {
-    throw new Error("Method not implemented.");
+    return this.artistDatasourcePersistence.getArtistFromAlbum(album);
   }
   updateArtistFromTrack(track: string): Promise<Track> {
-    throw new Error("Method not implemented.");
+    return this.artistDatasourcePersistence.updateArtistFromTrack(track);
   }
   updateArtistFromAlbum(album: string): Promise<Album> {
-    throw new Error("Method not implemented.");
+    return this.artistDatasourcePersistence.updateArtistFromAlbum(album);
   }
 }

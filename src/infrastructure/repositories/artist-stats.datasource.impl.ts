@@ -7,24 +7,24 @@ export class ArtistRepositoryStatsImpl implements ArtistRepositoryStats {
   constructor(private readonly artistDatasourceStats: ArtistsDatasourceStats) {}
 
   existArtist(id: number): Promise<boolean> {
-    throw new Error("Method not implemented.");
+    return this.artistDatasourceStats.existArtist(id);
   }
   deleteAllFromUserId(id: number): Promise<void> {
-    throw new Error("Method not implemented.");
+    return this.artistDatasourceStats.deleteAllFromUserId(id);
   }
   saveArtist(id: number, artist: string): Promise<void> {
-    throw new Error("Method not implemented.");
+    return this.artistDatasourceStats.saveArtist(id, artist);
   }
   updateTrackArtist(id: number, track: string): Promise<void> {
-    throw new Error("Method not implemented.");
+    return this.artistDatasourceStats.updateTrackArtist(id, track);
   }
   updateAlbumArtist(id: number, track: string): Promise<void> {
-    throw new Error("Method not implemented.");
+    return this.artistDatasourceStats.updateAlbumArtist(id, track);
   }
   getStats(id: number): Promise<Stats> {
-    throw new Error("Method not implemented.");
+    return this.artistDatasourceStats.getStats(id);
   }
   getInformationFromArtists(id: number): Promise<ArtistsInformation> {
-    throw new Error("Method not implemented.");
+    return this.artistDatasourceStats.getInformationFromArtists(id);
   }
 }

@@ -1,7 +1,14 @@
 import type { Request, Response } from "express";
 import type { TidalService } from "../service/tidal.service.js";
 import { isAxiosError } from "axios";
-import { decodeToken } from "../../helpers/jwt.helper.js";
+import { TidalApiClient } from "../../../data/tidal-api/tidalRequest.data.js";
+export interface TidalTokens {
+  access_token: string;
+  refresh_token: string;
+  expires_in: number;
+  scope: string;
+  token_type: string;
+}
 
 export class TidalController {
   constructor(private readonly tidalService: TidalService) {
@@ -53,7 +60,9 @@ export class TidalController {
         pkceStore,
         tidalConfig,
       );
-      const TidalFest = await this.tidalService.calculingFest(tokens);
+      const clientTidal = new TidalApiClient(tokens.access_token);
+      await this.tidalService.calculingFest(clientTidal);
+      //const TidalFest = await this.tidalService.calculingFest(tokens);
       res.status(200).json({
         success: true,
         tokens: {
