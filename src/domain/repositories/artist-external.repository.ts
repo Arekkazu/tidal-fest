@@ -1,7 +1,7 @@
 import {
   TidalApiClient,
   TidalApiData,
-} from "../../data/tidal-api/tidalRequest.data";
+} from "../../data/tidal-api/tidalRequest.data.js";
 
 export abstract class ArtistExternalRepository {
   abstract getArtistFromTrack(

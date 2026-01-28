@@ -15,6 +15,7 @@ export class TidalController {
     this.index = this.index.bind(this);
     this.authLogin = this.authLogin.bind(this);
     this.Authcallback = this.Authcallback.bind(this);
+    this.processFest = this.processFest.bind(this);
   }
 
   index(req: Request, res: Response) {
@@ -51,22 +52,28 @@ export class TidalController {
   async Authcallback(req: Request, res: Response) {
     try {
       const { code, state, error, error_description } = req.query;
+
+      if (typeof code !== "string" || typeof state !== "string") {
+        return res.status(400).json({
+          error: "Invalid request",
+          details: "Missing or invalid code/state",
+        });
+      }
+
       const { pkceStore, tidalConfig } = req.app.locals;
       const tokens = await this.tidalService.callbackProcess(
         code,
         state,
-        error,
-        error_description,
+        typeof error === "string" ? error : undefined,
+        typeof error_description === "string" ? error_description : undefined,
         pkceStore,
         tidalConfig,
       );
-      console.log(tokens.access_token);
-      const clientTidal = new TidalApiClient(tokens.access_token);
-      await this.tidalService.calculingFest(clientTidal);
-      //const TidalFest = await this.tidalService.calculingFest(tokens);
-      res.status(200).json({
-        data: "Esta funcion esta en desarrollo",
-      });
+      const uuid = await this.tidalService.generateUUIDToken(
+        tokens.access_token,
+        tokens.expires_in,
+      );
+      res.json({ url: `/api/result-fest/${uuid}}` });
     } catch (error: any) {
       console.error(" Error en callback TIDAL:", error);
       if (isAxiosError(error)) {
@@ -84,5 +91,33 @@ export class TidalController {
         details: "Ha ocurrido un error interno en el servidor",
       });
     }
+  }
+  async processFest(req: Request, res: Response) {
+    const uuid = req.params.uuid;
+    let access_token;
+    try {
+      access_token = await this.tidalService.gettingAccessTokenFromUUID(
+        uuid as string,
+      );
+      console.log(access_token);
+    } catch (error: any) {
+      console.error("Error al obtener el token:", error);
+      res.status(500).json({
+        error,
+        details: "Ha ocurrido un error interno en el servidor",
+      });
+    }
+    if (!access_token) {
+      res.status(404).json({
+        error: "Token no encontrado",
+        details: "No se encontró el token para el UUID proporcionado",
+      });
+    }
+    const clientTidal = new TidalApiClient(access_token!);
+    await this.tidalService.calculingFest(clientTidal);
+    //const TidalFest = await this.tidalService.calculingFest(tokens);
+    res.status(200).json({
+      data: uuid,
+    });
   }
 }

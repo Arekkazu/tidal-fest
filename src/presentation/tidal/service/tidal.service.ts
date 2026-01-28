@@ -6,10 +6,27 @@ import { decodeToken } from "../../../config/jwt.helper.js";
 import { TidalTokens } from "../controller/tidal.controller.js";
 import { ArtistExternalRepository } from "../../../domain/repositories/artist-external.repository.js";
 import { ArtistPersistenceRepository } from "../../../domain/repositories/artist-persistence.repository.js";
-import { ArtistStatsRepository } from "../../../domain/repositories/artist-stats.datasource.js";
+import { ArtistStatsRepository } from "../../../domain/repositories/artist-stats.repository.js";
 import { link } from "fs";
 import { Album } from "../../../domain/entity/albums.entity.js";
 import { sleep } from "bun";
+import { Track } from "../../../domain/entity/track.entity.js";
+
+type lineup = {
+  name: string;
+  score: number;
+  details: {
+    track: number;
+    albums: number;
+  };
+};
+type tier = lineup[];
+type festival = {
+  headliners: tier;
+  specialGuests: tier;
+  undercard: tier;
+  tinyLetters: tier;
+};
 
 export class TidalService {
   constructor(
@@ -42,10 +59,10 @@ export class TidalService {
   }
 
   async callbackProcess(
-    code,
-    state,
-    error,
-    error_description,
+    code: string,
+    state: string | undefined,
+    error: string | undefined,
+    error_description: string | undefined,
     pkceStore: PkceStore,
     tidalConfig: TidalConfig,
   ) {
@@ -110,23 +127,56 @@ export class TidalService {
     }
   }
 
+  async generateUUIDToken(access_token: string, expires_in: number) {
+    return await this.artistStatsRepository.saveTidalOAuthToken(
+      access_token,
+      expires_in,
+    );
+  }
+  async gettingAccessTokenFromUUID(uuid: string) {
+    return await this.artistStatsRepository.consumeTidalOAuthToken(uuid);
+  }
   // OPERACIONES
   async calculingFest(clientTidal: TidalApiClient) {
     const userId: number =
       await this.artistExternalRepository.getUserInformation(clientTidal);
-    console.log(userId);
-    /*
-      Esto tiene dos claves included y linkNext
-    */
-    const Tracksartist =
-      await this.artistExternalRepository.getTracksFromUsersCollections(
-        clientTidal,
-        userId,
-        "",
-      );
-    const albumsFromUser = await this.calculateAlbums(userId, clientTidal);
-    console.log(albumsFromUser);
-    //console.log(JSON.stringify(Tracksartist));
+
+    await this.artistStatsRepository.deleteAllFromUserId(userId);
+    console.time("Calculing Fest");
+    await Promise.all([
+      this.calculateAlbums(userId, clientTidal),
+      this.calculateTracks(userId, clientTidal),
+    ]);
+    console.timeEnd("Calculing Fest");
+    const ArtistsFromUsers =
+      await this.artistStatsRepository.getInformationFromArtists(userId);
+    const statsFromUser = await this.artistStatsRepository.getStats(userId);
+    const maxT = statsFromUser.totalAlbums;
+    const maxA = statsFromUser.totalTracks;
+    const lineup = Object.entries(ArtistsFromUsers).map(([name, data]) => {
+      // Cálculo de pesos entre 0 y 1
+      const trackScore = (data.track / maxT) * 0.4;
+      const albumScore = (data.albums / maxA) * 0.6;
+      const totalScore = trackScore + albumScore;
+
+      return {
+        name,
+        score: totalScore,
+        details: data,
+      };
+    });
+    const sortedLineup: lineup[] = lineup.sort((a, b) => b.score - a.score);
+    const generateTiers = (sortedLineup: lineup[]): festival => {
+      return {
+        headliners: sortedLineup.slice(0, 5), // Los 5 fantásticos
+        specialGuests: sortedLineup.slice(5, 20), // Siguientes 15 (Total 20)
+        undercard: sortedLineup.slice(20, 50), // Siguientes 30 (Total 50)
+        tinyLetters: sortedLineup.slice(50, 80), // El relleno del festival
+      };
+    };
+    const tiers = generateTiers(sortedLineup);
+
+    return tiers;
   }
 
   private async calculateTracks(id: number, clientTidal: TidalApiClient) {
@@ -142,25 +192,41 @@ export class TidalService {
       for (let tracks = 0; tracks < included.length; tracks++) {
         const artistIDLinkFromTrack =
           included[tracks].relationships.artists.links.self;
-        let existingArtistFromDB: Album | null =
-          await this.artistPersistenceRepository.getArtistFromAlbum(
+        let existingArtistFromDB: Track | null =
+          await this.artistPersistenceRepository.getArtistFromTrack(
             artistIDLinkFromTrack,
           );
+        console.log(existingArtistFromDB);
         if (!existingArtistFromDB) {
           const artistID: string = artistIDLinkFromTrack.match(/\/\d+.*$/)[0];
           const artistNamesFromExternalData =
-            await this.artistExternalRepository.getArtistFromAlbum(
+            await this.artistExternalRepository.getArtistFromTrack(
               clientTidal,
               artistID,
             );
           existingArtistFromDB =
-            await this.artistPersistenceRepository.updateArtistFromAlbum(
+            await this.artistPersistenceRepository.updateArtistFromTrack(
               artistIDLinkFromTrack,
               artistNamesFromExternalData,
             );
         }
+        for (let artist of existingArtistFromDB.artists) {
+          if (artist.name) {
+            if (
+              !(await this.artistStatsRepository.existArtist(id, artist.name))
+            ) {
+              await this.artistStatsRepository.saveArtist(id, artist.name);
+            }
+            await this.artistStatsRepository.updateTrackArtist(id, artist.name);
+          }
+        }
         await sleep(500);
       }
+      if (!TracksArtist.linkNext) {
+        break;
+      }
+      console.log(TracksArtist.linkNext);
+      NextUrl = TracksArtist.linkNext;
     }
   }
   private async calculateAlbums(id: number, clientTidal: TidalApiClient) {
@@ -195,9 +261,18 @@ export class TidalService {
               artistIDLinkFromAlbum,
               artistNamesFromExternalData,
             );
-          console.log(existingArtistFromDB);
         }
-        await sleep(500);
+        for (let artist of existingArtistFromDB.artists) {
+          if (artist.name) {
+            if (
+              !(await this.artistStatsRepository.existArtist(id, artist.name))
+            ) {
+              await this.artistStatsRepository.saveArtist(id, artist.name);
+            }
+            await this.artistStatsRepository.updateAlbumArtist(id, artist.name);
+          }
+        }
+        await sleep(300);
       }
       if (!AlbumsArtist.linkNext) {
         break;

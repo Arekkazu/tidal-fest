@@ -11,7 +11,7 @@ import {
   saveArtist,
   updateAlbumArtist,
   updateTrackArtist,
-} from "../data/redis/redis.local.js";
+} from "../data/redis/redis.data.js";
 //import type { ArtistInterface } from "../domain/datasource/artist-persistence.datasource.js";
 
 const token = Bun.env.acces_token;

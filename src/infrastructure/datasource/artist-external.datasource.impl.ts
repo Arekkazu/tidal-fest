@@ -21,7 +21,8 @@ export class ArtistExternalDataSourceImpl implements ArtistsDatasourceExternal {
   ): Promise<string[]> {
     const artistResponse = await client.getArtistIDfromAlbums(album);
     if (!artistResponse.ok) {
-      throw new Error("Failed to fetch artists from album");
+      console.log(artistResponse);
+      throw new Error(artistResponse.error.message);
     }
     return artistResponse.data;
   }
@@ -40,7 +41,7 @@ export class ArtistExternalDataSourceImpl implements ArtistsDatasourceExternal {
     id: number,
     link?: string | undefined,
   ): Promise<TidalApiData> {
-    const tracksResponse = await client.getTracksFromCollection(id);
+    const tracksResponse = await client.getTracksFromCollection(id, link);
     if (!tracksResponse.ok) {
       throw new Error("Failed to fetch tracks from user collections");
     }
