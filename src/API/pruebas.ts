@@ -11,8 +11,8 @@ import {
   saveArtist,
   updateAlbumArtist,
   updateTrackArtist,
-} from "../data/redis/redis.local.js";
-import type { ArtistInterface } from "../domain/datasource/artist-persistence.datasource.js";
+} from "../data/redis/redis.data.js";
+//import type { ArtistInterface } from "../domain/datasource/artist-persistence.datasource.js";
 
 const token = Bun.env.acces_token;
 
@@ -162,8 +162,9 @@ async function getTracks(id: number) {
       const artistIDLINKfromTrack =
         included[i].relationships.artists.links.self;
 
-      let existingArtist: ArtistInterface | null =
-        await getArtistByLinkTrackFromPrisma(artistIDLINKfromTrack);
+      let existingArtist = await getArtistByLinkTrackFromPrisma(
+        artistIDLINKfromTrack,
+      );
       // Primero verificamos si existe y obtenemos los datos
 
       if (!existingArtist) {
@@ -200,6 +201,7 @@ async function getTracks(id: number) {
       await sleep(500);
       const nameArtist: string | undefined =
         existingArtist?.artist_tracks[0]?.artist.name;
+      console.log(existingArtist?.artist_tracks);
       if (nameArtist) {
         if (!(await existArtist(id, nameArtist))) {
           await saveArtist(id, nameArtist);
@@ -265,13 +267,14 @@ async function getAlbums(id: number) {
             },
           },
         });
-        const jsonString = JSON.stringify(existingArtist, (key, value) => {
-          if (typeof value === "bigint") {
-            return parseInt(value.toString()); // Convierte BigInt a string
-          }
-          return value;
-        });
-        console.log(" UPSERTPRIMSA ALBUM--> ", jsonString);
+
+        //const jsonString = JSON.stringify(existingArtist, (key, value) => {
+        //if (typeof value === "bigint") {
+        //return parseInt(value.toString()); // Convierte BigInt a string
+        //}
+        //return value;
+        //});
+        console.log(" UPSERTP ALBUM--> ", existingArtist);
         await sleep(500);
       }
 

@@ -39,7 +39,7 @@ async function main() {
     port: parseInt(Bun.env.PORT || "3000", 10),
   };
   const server = new Server(
-    { port: parseInt(Bun.env.PORT) || 30000, routes: AppRoutes.routes },
+    { port: parseInt(Bun.env.PORT ?? " 3000"), routes: AppRoutes.routes },
     new TidalConfig(tidalConfig),
     new PkceStore(),
   );

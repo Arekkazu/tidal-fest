@@ -3,6 +3,11 @@ import type { AxiosInstance } from "axios";
 import type { Result } from "./tidalRequest.Errors.js";
 import { TidalApiError, handleAxiosError } from "./tidalRequest.Errors.js";
 
+export interface TidalApiData {
+  included: any[];
+  linkNext: string | null | undefined;
+}
+
 export class TidalApiClient {
   private client: AxiosInstance;
 
@@ -67,12 +72,42 @@ export class TidalApiClient {
     }
   }
 
-  async getTracksFromCollection(id: string): Promise<Result<any>> {
+  async getTracksFromCollection(
+    id: number,
+    link: string = "",
+  ): Promise<Result<any>> {
+    if (!link) {
+      link = `/userCollections/${id}/relationships/tracks?countryCode=US&locale=en-US&include=tracks`;
+    }
     try {
-      const response = await this.client.get(
-        `/userCollections/${id}/relationships/tracks?countryCode=CO`,
-      );
-      return { ok: true, data: response.data };
+      const response = await this.client.get(link);
+      const data: TidalApiData = {
+        included: response.data.included,
+        linkNext: response.data.links.next,
+      };
+      return { ok: true, data };
+    } catch (error) {
+      return { ok: false, error: handleAxiosError(error) };
+    }
+  }
+
+  /**
+   * Get albums from user collection
+   */
+  async getAlbumsFromCollection(
+    id: number,
+    link?: string,
+  ): Promise<Result<any>> {
+    if (!link) {
+      link = `/userCollections/${id}/relationships/albums?countryCode=US&locale=en-US&include=albums`;
+    }
+    try {
+      const response = await this.client.get(link);
+      const data: TidalApiData = {
+        included: response.data.included,
+        linkNext: response.data.links.next,
+      };
+      return { ok: true, data };
     } catch (error) {
       return { ok: false, error: handleAxiosError(error) };
     }
