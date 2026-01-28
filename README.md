@@ -1,14 +1,6 @@
-# Tidal Fest
-
-**📚 Language / Idioma:**
-
-
----
-
-<a id="english-section"></a>
-
+🇬🇧 [English](README.md) | 🇨🇴 [Español](README.es.md)
 ## Tidal Fest
-🇬🇧 [English](#english-section) (this file) | 🇨🇴 [Español]()
+
 > Turn your TIDAL collection into a festival lineup. Analyze your saved tracks and albums, discover your most listened artists, and generate tiered lineups like headliners, special guests, and undercard.
 
 [![Built with Bun](https://img.shields.io/badge/Built%20with-Bun-000000?style=flat-square&logo=bun)](https://bun.sh)
