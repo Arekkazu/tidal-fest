@@ -73,7 +73,14 @@ export class TidalController {
         tokens.access_token,
         tokens.expires_in,
       );
-      res.redirect(`http://192.168.1.73:5173/result/${uuid}`);
+
+      const frontendUrl = Bun.env.FRONTEND_URL;
+      if (!frontendUrl) {
+        return res.status(500).json({
+          error: "Frontend URL not configured",
+        });
+      }
+      res.redirect(`${frontendUrl}/result/${uuid}`);
     } catch (error: any) {
       console.error(" Error en callback TIDAL:", error);
       if (isAxiosError(error)) {

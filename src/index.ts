@@ -20,11 +20,9 @@ import { PkceStore } from "./data/pkce/pkce.store.js";
 
 async function main() {
   const tidalConfig: Config = {
-    clientID: Bun.env.TIDAL_CLIENT_ID || "TU_CLIENT_ID",
-    clientSecret: Bun.env.TIDAL_CLIENT_SECRET || "TU_CLIENT_SECRET",
-    redirectUri:
-      Bun.env.TIDAL_REDIRECT_URI ||
-      "http://localhost:3000/api/auth/tidal/callback",
+    clientID: Bun.env.TIDAL_CLIENT_ID!,
+    clientSecret: Bun.env.TIDAL_CLIENT_SECRET!,
+    redirectUri: Bun.env.TIDAL_REDIRECT_URI!,
     authEndPoint: "https://login.tidal.com/authorize",
     tokenEndPoint: "https://auth.tidal.com/v1/oauth2/token",
     scopes: [
@@ -39,7 +37,7 @@ async function main() {
     port: parseInt(Bun.env.PORT || "3000", 10),
   };
   const server = new Server(
-    { port: parseInt(Bun.env.PORT ?? " 3000"), routes: AppRoutes.routes },
+    { port: parseInt(Bun.env.PORT || "3000", 10), routes: AppRoutes.routes },
     new TidalConfig(tidalConfig),
     new PkceStore(),
   );

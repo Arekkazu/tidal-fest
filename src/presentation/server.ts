@@ -29,7 +29,11 @@ export class Server {
   }
 
   async start() {
-    this.app.use(cors());
+    this.app.use(
+      cors({
+        origin: Bun.env.FRONTEND_URL,
+      }),
+    );
     this.app.use(express.json());
     this.app.use(express.urlencoded({ extended: true }));
     this.app.use(this.routes);

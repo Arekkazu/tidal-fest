@@ -26,14 +26,18 @@ export class RedisData {
     if (this.instance) return this.instance;
 
     if (Bun.env.NODE_ENV === "production") {
+      const url = Bun.env.REDIS_URL;
+      const token = Bun.env.REDIS_TOKEN;
+      if (!url || !token) {
+        throw new Error(
+          "REDIS_URL and REDIS_TOKEN must be defined in production",
+        );
+      }
+
       const upstash = new UpstashRedis({
-        url: Bun.env.REDIS_URL!,
-        token: Bun.env.REDIS_TOKEN!,
+        url,
+        token,
       });
-      if (!Bun.env.REDIS_PRODUCTION_TOKEN)
-        throw new Error("REDIS_PRODUCTION_TOKEN is not defined");
-      if (!Bun.env.REDIS_PRODUCTION_URL)
-        throw new Error("REDIS_PRODUCTION_URL is not defined");
 
       this.instance = {
         sIsMember: async (k, m) => upstash.sismember(k, m),
