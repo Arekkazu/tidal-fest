@@ -25,7 +25,6 @@ type festival = {
   headliners: tier;
   specialGuests: tier;
   undercard: tier;
-  tinyLetters: tier;
 };
 
 export class TidalService {
@@ -168,10 +167,9 @@ export class TidalService {
     const sortedLineup: lineup[] = lineup.sort((a, b) => b.score - a.score);
     const generateTiers = (sortedLineup: lineup[]): festival => {
       return {
-        headliners: sortedLineup.slice(0, 5), // Los 5 fantásticos
-        specialGuests: sortedLineup.slice(5, 20), // Siguientes 15 (Total 20)
-        undercard: sortedLineup.slice(20, 50), // Siguientes 30 (Total 50)
-        tinyLetters: sortedLineup.slice(50, 80), // El relleno del festival
+        headliners: sortedLineup.slice(0, 3), // Top 3 artistas
+        specialGuests: sortedLineup.slice(3, 8), // Siguientes 5 (Total 8)
+        undercard: sortedLineup.slice(8, 15), // Siguientes 7 (Total 15)
       };
     };
     const tiers = generateTiers(sortedLineup);
