@@ -29,6 +29,10 @@ export class Server {
   }
 
   async start() {
+    this.app.get("/health", (req: Request, res: Response) => {
+      res.status(200).send("OK");
+    });
+
     this.app.use(
       cors({
         origin: Bun.env.FRONTEND_URL,
@@ -68,16 +72,6 @@ export class Server {
         "   - Scopes configurados:",
         this.tidalConfig.getScopes().split(" "),
       );
-      console.log(
-        "   - Client ID:",
-        this.tidalConfig.getClientID().substring(0, 8) + "...",
-      );
-      console.log("Tener en cuenta:");
-      console.log("redirect_uri esté EXACTAMENTE igual en el portal de TIDAL");
-      console.log(
-        "   - Los scopes deben coincidir EXACTAMENTE con los del portal",
-      );
-      console.log("   - Usa tus credenciales reales en el archivo .env");
     });
   }
 
