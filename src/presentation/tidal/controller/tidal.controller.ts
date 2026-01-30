@@ -73,7 +73,7 @@ export class TidalController {
         tokens.access_token,
         tokens.expires_in,
       );
-      res.json({ url: `/api/result-fest/${uuid}}` });
+      res.redirect(`http://192.168.1.73:5173/result/${uuid}`);
     } catch (error: any) {
       console.error(" Error en callback TIDAL:", error);
       if (isAxiosError(error)) {
@@ -114,10 +114,10 @@ export class TidalController {
       });
     }
     const clientTidal = new TidalApiClient(access_token!);
-    await this.tidalService.calculingFest(clientTidal);
+    const result = await this.tidalService.calculingFest(clientTidal);
     //const TidalFest = await this.tidalService.calculingFest(tokens);
     res.status(200).json({
-      data: uuid,
+      data: result,
     });
   }
 }
