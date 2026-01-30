@@ -1,13 +1,14 @@
 declare module "bun" {
   interface Env {
-    TIDAL_CLIENT_ID: string;
-    TIDAL_CLIENT_SECRET: string;
-    PORT: number;
-    acces_token: string;
-    NODE_ENV: string;
-    DATABASE_URL: string;
-    REDIS_LOCAL: string;
-    REDIS_PRODUCTION_URL: string;
-    REDIS_PRODUCTION_TOKEN: string;
+    NODE_ENV?: string;
+    PORT?: string;
+    DATABASE_URL?: string;
+    TIDAL_CLIENT_ID?: string;
+    TIDAL_CLIENT_SECRET?: string;
+    TIDAL_REDIRECT_URI?: string;
+    FRONTEND_URL?: string;
+    REDIS_URL?: string;
+    REDIS_TOKEN?: string;
+    REDIS_LOCAL?: string;
   }
 }

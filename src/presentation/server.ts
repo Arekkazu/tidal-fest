@@ -6,13 +6,7 @@ import express, {
 } from "express";
 import cors from "cors";
 import type { TidalConfig } from "./tidal/TidalConfig.Class.js";
-import type { PkceStore } from "./secure/pkce.store.js";
-import {
-  generateCodeChallenge,
-  generateCodeVerifier,
-  generateState,
-} from "./helpers/crypto.helper.js";
-import axios from "axios";
+import type { PkceStore } from "../data/pkce/pkce.store.js";
 
 export interface Options {
   port: number;
@@ -35,7 +29,11 @@ export class Server {
   }
 
   async start() {
-    this.app.use(cors());
+    this.app.use(
+      cors({
+        origin: Bun.env.FRONTEND_URL,
+      }),
+    );
     this.app.use(express.json());
     this.app.use(express.urlencoded({ extended: true }));
     this.app.use(this.routes);
@@ -57,7 +55,7 @@ export class Server {
       res.status(404).json({ error: "Ruta no encontrada" });
     });
 
-    this.serverListener = this.app.listen(this.port, () => {
+    this.serverListener = this.app.listen(this.port, "0.0.0.0", () => {
       console.log(
         ` Servidor TIDAL OAuth iniciado en http://localhost:${this.port}`,
       );

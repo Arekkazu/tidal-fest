@@ -1,5 +1,16 @@
-import { jwtDecode } from "jwt-decode";
+import { jwtDecode, JwtPayload } from "jwt-decode";
 
-export const decodeToken = (token: string) => {
-  return jwtDecode(token);
+interface TidalTokenPayload extends JwtPayload {
+  uid: string;
+  cc: string;
+}
+
+export const decodeToken = (token: string): { uid: string; cc: string } => {
+  // 2. Pasamos la interfaz como un genérico a jwtDecode
+  const decodedToken = jwtDecode<TidalTokenPayload>(token);
+
+  return {
+    uid: decodedToken.uid || "",
+    cc: decodedToken.cc || "",
+  };
 };

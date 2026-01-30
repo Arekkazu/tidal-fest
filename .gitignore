@@ -1,6 +1,9 @@
 # Created by https://www.toptal.com/developers/gitignore/api/node
 # Edit at https://www.toptal.com/developers/gitignore?templates=node
-TIDAL-FEST-API-BRUNO
+
+TIDAL-FEST-API-BRUNO/
+stuff
+
 ### Node ###
 # Logs
 logs
@@ -143,4 +146,5 @@ dist
 
 # End of https://www.toptal.com/developers/gitignore/api/node
 
+# Prisma generated files
 /generated/prisma
