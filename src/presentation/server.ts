@@ -51,7 +51,7 @@ export class Server {
       res.status(404).json({ error: "Ruta no encontrada" });
     });
 
-    this.serverListener = this.app.listen(this.port, () => {
+    this.serverListener = this.app.listen(this.port, "0.0.0.0", () => {
       console.log(
         ` Servidor TIDAL OAuth iniciado en http://localhost:${this.port}`,
       );
