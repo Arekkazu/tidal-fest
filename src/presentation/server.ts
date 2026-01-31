@@ -33,9 +33,27 @@ export class Server {
       res.status(200).send("OK");
     });
 
+    const allowedOrigins = [
+      "https://tidalfest.vercel.app",
+      "http://localhost:3000",
+      "http://localhost:5173",
+      Bun.env.FRONTEND_URL,
+    ].filter(Boolean);
+
     this.app.use(
       cors({
-        origin: Bun.env.FRONTEND_URL,
+        origin: (origin, callback) => {
+          // Allow requests with no origin (like mobile apps, Postman, curl)
+          if (!origin) return callback(null, true);
+
+          if (allowedOrigins.includes(origin)) {
+            callback(null, true);
+          } else {
+            console.warn(`⚠️  CORS blocked origin: ${origin}`);
+            callback(new Error("Not allowed by CORS"));
+          }
+        },
+        credentials: true,
       }),
     );
     this.app.use(express.json());
