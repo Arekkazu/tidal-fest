@@ -80,7 +80,7 @@ export class TidalController {
           error: "Frontend URL not configured",
         });
       }
-      res.redirect(`${frontendUrl}/result/${uuid}`);
+      res.redirect(`${frontendUrl}/festival/${uuid}`);
     } catch (error: any) {
       console.error(" Error en callback TIDAL:", error);
       if (isAxiosError(error)) {
