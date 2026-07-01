@@ -82,8 +82,8 @@ export class TidalApiClient {
     try {
       const response = await this.client.get(link);
       const data: TidalApiData = {
-        included: response.data.included,
-        linkNext: response.data.links.next,
+        included: response.data.included ?? [],
+        linkNext: response.data.links?.next,
       };
       return { ok: true, data };
     } catch (error) {
@@ -104,8 +104,8 @@ export class TidalApiClient {
     try {
       const response = await this.client.get(link);
       const data: TidalApiData = {
-        included: response.data.included,
-        linkNext: response.data.links.next,
+        included: response.data.included ?? [],
+        linkNext: response.data.links?.next,
       };
       return { ok: true, data };
     } catch (error) {
