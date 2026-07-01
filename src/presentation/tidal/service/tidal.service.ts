@@ -188,6 +188,7 @@ export class TidalService {
         );
       const { included } = TracksArtist;
       for (let tracks = 0; tracks < included.length; tracks++) {
+        if (!included[tracks]?.relationships?.artists?.links?.self) continue;
         const artistIDLinkFromTrack =
           included[tracks].relationships.artists.links.self;
         let existingArtistFromDB: Track | null =
@@ -239,6 +240,7 @@ export class TidalService {
       //console.log(JSON.stringify(AlbumsArtist));
       const { included } = AlbumsArtist;
       for (let albums = 0; albums < included.length; albums++) {
+        if (!included[albums]?.relationships?.artists?.links?.self) continue;
         const artistIDLinkFromAlbum =
           included[albums].relationships.artists.links.self;
 
